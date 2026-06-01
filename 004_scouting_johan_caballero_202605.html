@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Scouting Report · Johan Caballero · DaniMoReData Analytics 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Outfit:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: #050508;
+      color: #eeeef5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :root {
+      --void:   #050508;
+      --s1:     #0c0c14;
+      --s2:     #121220;
+      --s3:     #1a1a2a;
+      --s4:     #222235;
+      --red:    #e41b2f;
+      --red2:   #ff3349;
+      --red-dim: rgba(228,27,47,0.12);
+      --red-glow: rgba(228,27,47,0.3);
+      --gold:   #c9943a;
+      --gold-dim: rgba(201,148,58,0.15);
+      --blue:   #3b82f6;
+      --blue-dim: rgba(59,130,246,0.12);
+      --green:  #22c55e;
+      --t1:     #f0f0f8;
+      --t2:     #9898b8;
+      --t3:     #44445a;
+      --border: rgba(255,255,255,0.06);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--void); }
+    ::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 3px; }
+
+    /* Top accent line — blue for this player (MUY BUENO tier) */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue) 0%, #60a5fa 50%, var(--blue) 100%);
+      z-index: 1000;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .hero-bg { position: absolute; inset: 0; z-index: 0; }
+
+    /* Player photo — right aligned, tall format */
+    .hero-bg-photo {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://caracol.com.co/resizer/v2/O6GKU3EHEZKDVGHTEMYHUAZCCE.jpg?auth=d308628f2fdde2dace82e4b66d47ed4bc788bab6f7533ae65ad8e2e23e18cad4&quality=70&width=1200&height=675&smart=true');
+      background-size: contain;
+      background-position: right 5% center;
+      background-repeat: no-repeat;
+      /* gradient mask: fully transparent on right, dark on left */
+      -webkit-mask-image: linear-gradient(to right,
+        transparent 0%,
+        transparent 28%,
+        rgba(0,0,0,0.35) 44%,
+        rgba(0,0,0,0.80) 62%,
+        rgba(0,0,0,0.95) 100%);
+      mask-image: linear-gradient(to right,
+        transparent 0%,
+        transparent 28%,
+        rgba(0,0,0,0.35) 44%,
+        rgba(0,0,0,0.80) 62%,
+        rgba(0,0,0,0.95) 100%);
+    }
+
+    /* Dark base + blue accent gradient */
+    .hero-bg-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(108deg,
+          rgba(5,5,8,0.97) 0%,
+          rgba(5,5,8,0.88) 40%,
+          rgba(5,5,8,0.38) 70%,
+          rgba(5,5,8,0.10) 100%),
+        radial-gradient(ellipse 50% 70% at 15% 90%, rgba(59,130,246,0.09) 0%, transparent 55%);
+    }
+
+    .hero-bg-overlay::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .hero-main {
+      position: relative; z-index: 2; flex: 1;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: flex-end;
+      min-height: calc(100vh - 72px);
+      padding: 80px 64px 60px;
+    }
+
+    .hero-left { display: flex; flex-direction: column; }
+
+    .hero-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--blue); margin-bottom: 24px;
+      opacity: 0; animation: aUp 0.7s ease 0.1s forwards;
+    }
+
+    .hero-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(64px, 9vw, 124px);
+      line-height: 0.88; text-transform: uppercase; letter-spacing: -1px;
+      color: var(--t1);
+      opacity: 0; animation: aUp 0.7s ease 0.3s forwards;
+    }
+
+    .hero-name .surname {
+      display: block;
+      color: var(--blue);
+      text-shadow: 0 0 60px rgba(59,130,246,0.45);
+    }
+
+    .hero-badges {
+      margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px;
+      opacity: 0; animation: aUp 0.7s ease 0.5s forwards;
+    }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 14px; border-radius: 4px;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+    }
+
+    .badge-blue {
+      background: var(--blue-dim);
+      border: 1px solid rgba(59,130,246,0.35);
+      color: #60a5fa;
+    }
+
+    .badge-ghost {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: var(--t2);
+    }
+
+    /* MUY BUENO tier badge */
+    .badge-tier {
+      background: rgba(59,130,246,0.18);
+      border: 1px solid rgba(59,130,246,0.5);
+      color: #93c5fd;
+      font-weight: 700;
+    }
+
+    .hero-tagline {
+      margin-top: 28px; font-size: 16px; font-weight: 300; font-style: italic;
+      color: var(--t2); line-height: 1.6; max-width: 520px;
+      border-left: 3px solid var(--blue); padding-left: 18px;
+      opacity: 0; animation: aUp 0.7s ease 0.7s forwards;
+    }
+
+    .hero-quick {
+      margin-top: 44px; display: flex; gap: 36px;
+      opacity: 0; animation: aUp 0.7s ease 0.9s forwards;
+    }
+
+    .hq-item { display: flex; flex-direction: column; }
+
+    .hq-label {
+      font-family: 'DM Mono', monospace; font-size: 9px;
+      letter-spacing: 3px; text-transform: uppercase; color: var(--t3); margin-bottom: 5px;
+    }
+
+    .hq-value {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px; font-weight: 800; color: var(--t1); line-height: 1;
+    }
+
+    .hq-value.accent { color: var(--blue); }
+
+    .hero-right {
+      position: relative; display: flex;
+      align-items: flex-end; justify-content: flex-end;
+      padding-bottom: 60px;
+      opacity: 0; animation: aFade 1.2s ease 0.6s forwards;
+    }
+
+    .hero-number-bg {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+      font-size: 340px; line-height: 1; color: transparent;
+      -webkit-text-stroke: 1px rgba(59,130,246,0.12);
+      user-select: none; position: absolute; right: -20px; bottom: 20px; z-index: 0;
+    }
+
+    .hero-card {
+      position: relative; z-index: 2;
+      background: rgba(12,12,20,0.82);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(59,130,246,0.2);
+      border-radius: var(--radius); padding: 28px 32px; min-width: 260px;
+    }
+
+    .hero-card-title {
+      font-family: 'DM Mono', monospace; font-size: 9px;
+      letter-spacing: 3px; text-transform: uppercase; color: var(--blue); margin-bottom: 16px;
+    }
+
+    .hero-card-stat {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 0; border-bottom: 1px solid var(--border);
+    }
+
+    .hero-card-stat:last-child { border-bottom: none; }
+    .hcs-key { font-size: 12px; color: var(--t3); letter-spacing: 1px; }
+    .hcs-val { font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 700; color: var(--t1); }
+
+    /* STRIP — blue for MUY BUENO */
+    .hero-strip { position: relative; z-index: 5; background: var(--blue); overflow: hidden; }
+
+    .hero-strip::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(0,0,0,0.25) 0%, transparent 50%, rgba(0,0,0,0.12) 100%);
+    }
+
+    .hero-strip-inner {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; padding: 16px 64px; gap: 0;
+    }
+
+    .strip-item { display: flex; align-items: center; gap: 10px; padding: 0 28px; flex: 1; }
+    .strip-item:first-child { padding-left: 0; }
+    .strip-item:last-child  { padding-right: 0; }
+    .strip-divider { width: 1px; height: 20px; background: rgba(255,255,255,0.3); flex-shrink: 0; }
+
+    .strip-label {
+      font-family: 'DM Mono', monospace; font-size: 9px;
+      letter-spacing: 2px; text-transform: uppercase; opacity: 0.65;
+    }
+
+    .strip-value { font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 800; white-space: nowrap; }
+
+    /* ─── SECTIONS ─── */
+    .section { padding: 88px 64px; }
+    .section.alt { background: var(--s1); }
+
+    .section-tag {
+      font-family: 'DM Mono', monospace; font-size: 10px;
+      letter-spacing: 4px; text-transform: uppercase; color: var(--blue); margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 52px; font-weight: 800; text-transform: uppercase; line-height: 1; color: var(--t1);
+    }
+
+    .section-title em { color: var(--blue); font-style: normal; }
+    .section-header { margin-bottom: 52px; }
+
+    .blue-rule { width: 44px; height: 3px; background: var(--blue); margin: 14px 0 0; }
+
+    /* ─── SKILLS ─── */
+    .skills-note {
+      margin-bottom: 32px;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(59,130,246,0.08);
+      border: 1px solid rgba(59,130,246,0.22);
+      border-radius: 4px; padding: 6px 14px;
+      font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 1px; color: #60a5fa;
+    }
+
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 60px; }
+
+    .skill-item { display: flex; flex-direction: column; gap: 10px; }
+
+    .skill-header { display: flex; justify-content: space-between; align-items: flex-end; }
+
+    .skill-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 18px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--t1);
+    }
+
+    .skill-score { display: flex; align-items: baseline; gap: 3px; }
+
+    .skill-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 36px; font-weight: 900; line-height: 1; color: var(--blue);
+    }
+
+    .skill-max { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--t3); }
+
+    .skill-track { height: 5px; background: var(--s4); border-radius: 3px; overflow: hidden; }
+
+    .skill-bar {
+      height: 100%; width: 0; border-radius: 3px;
+      background: linear-gradient(90deg, var(--blue) 0%, #60a5fa 100%);
+      transition: width 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+
+    .skill-bar::after {
+      content: ''; position: absolute; right: 0; top: 0; bottom: 0;
+      width: 6px; background: white; border-radius: 2px; opacity: 0.6;
+    }
+
+    .skill-tag { font-size: 12px; color: var(--t3); font-weight: 400; }
+
+    /* ─── PERCENTILE BADGES ─── */
+    .skill-extra {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px;
+    }
+
+    .pct-badge {
+      font-family: 'DM Mono', monospace; font-size: 9px;
+      letter-spacing: 1px; padding: 2px 8px; border-radius: 3px; font-weight: 500;
+    }
+
+    .pct-high { background: rgba(34,197,94,0.12); color: var(--green); border: 1px solid rgba(34,197,94,0.25); }
+    .pct-mid  { background: rgba(201,148,58,0.12); color: var(--gold); border: 1px solid rgba(201,148,58,0.25); }
+    .pct-low  { background: rgba(228,27,47,0.08); color: #f87171; border: 1px solid rgba(228,27,47,0.2); }
+
+    /* ─── FÍSICO ─── */
+    .phys-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+
+    .phys-card {
+      background: var(--s2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px 22px;
+      display: flex; flex-direction: column;
+      transition: border-color 0.3s ease, transform 0.3s ease; cursor: default;
+    }
+
+    .phys-card:hover { border-color: rgba(59,130,246,0.4); transform: translateY(-5px); }
+
+    .phys-icon { font-size: 28px; margin-bottom: 20px; display: block; }
+    .phys-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--t3); margin-bottom: 8px; }
+    .phys-value { font-family: 'Barlow Condensed', sans-serif; font-size: 30px; font-weight: 800; color: var(--t1); line-height: 1; }
+    .phys-sub { font-size: 11px; color: var(--t2); margin-top: 6px; line-height: 1.4; }
+
+    /* ─── TÁCTICO ─── */
+    .tactic-grid { display: grid; grid-template-columns: 1fr 400px; gap: 60px; align-items: start; }
+    .tactic-items { display: flex; flex-direction: column; gap: 28px; }
+
+    .tactic-block { border-left: 2px solid var(--blue); padding-left: 22px; }
+
+    .tactic-block-title {
+      font-family: 'DM Mono', monospace; font-size: 10px;
+      letter-spacing: 3px; text-transform: uppercase; color: var(--blue); margin-bottom: 8px;
+    }
+
+    .tactic-block-text { font-size: 14px; color: var(--t2); line-height: 1.7; font-weight: 300; }
+    .tactic-block-text strong { color: var(--t1); font-weight: 600; }
+
+    .formation-wrap { background: var(--s2); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; }
+
+    .formation-label {
+      font-family: 'DM Mono', monospace; font-size: 9px;
+      letter-spacing: 3px; text-transform: uppercase; color: var(--t3); margin-bottom: 16px; text-align: center;
+    }
+
+    .field {
+      position: relative;
+      background: linear-gradient(180deg, #091a0e 0%, #0b2012 100%);
+      border-radius: 8px; height: 300px; margin-bottom: 20px;
+      border: 1px solid rgba(255,255,255,0.04); overflow: hidden;
+    }
+
+    .field-lines { position: absolute; inset: 0; opacity: 1; }
+
+    .pdot {
+      position: absolute; width: 24px; height: 24px; border-radius: 50%;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Barlow Condensed', sans-serif; font-size: 7px; font-weight: 700;
+      color: rgba(255,255,255,0.4); transform: translate(-50%,-50%); transition: transform 0.3s;
+    }
+
+    .pdot.star {
+      width: 32px; height: 32px;
+      background: var(--blue); border-color: #60a5fa; color: white; font-size: 9px;
+      box-shadow: 0 0 20px rgba(59,130,246,0.5), 0 0 40px rgba(59,130,246,0.2);
+      z-index: 3; animation: pulse 2s ease infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { box-shadow: 0 0 20px rgba(59,130,246,0.5), 0 0 40px rgba(59,130,246,0.2); }
+      50% { box-shadow: 0 0 30px rgba(59,130,246,0.7), 0 0 60px rgba(59,130,246,0.35); }
+    }
+
+    .formation-systems { display: flex; gap: 8px; justify-content: center; }
+
+    .sys-badge {
+      font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 1px;
+      padding: 4px 10px; border-radius: 4px; border: 1px solid var(--border); color: var(--t3); cursor: pointer;
+    }
+
+    .sys-badge.active { border-color: rgba(59,130,246,0.4); color: #60a5fa; background: var(--blue-dim); }
+
+    /* ─── SWOT ─── */
+    .swot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+    .swot-card { background: var(--s2); border: 1px solid var(--border); border-radius: var(--radius); padding: 36px; }
+    .swot-card.fort { border-top: 3px solid var(--green); }
+    .swot-card.deb  { border-top: 3px solid var(--blue); }
+
+    .swot-header { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+
+    .swot-icon { width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+    .swot-card.fort .swot-icon { background: rgba(34,197,94,0.12); }
+    .swot-card.deb  .swot-icon { background: var(--blue-dim); }
+
+    .swot-title { font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+    .swot-card.fort .swot-title { color: var(--green); }
+    .swot-card.deb  .swot-title { color: #60a5fa; }
+
+    .swot-list { display: flex; flex-direction: column; gap: 0; }
+
+    .swot-item { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .swot-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .swot-bullet { width: 5px; height: 5px; border-radius: 50%; margin-top: 8px; flex-shrink: 0; }
+    .fort .swot-bullet { background: var(--green); }
+    .deb  .swot-bullet { background: #60a5fa; }
+
+    .swot-item-title { font-size: 13px; font-weight: 600; color: var(--t1); margin-bottom: 3px; }
+    .swot-item-text  { font-size: 12px; color: #a0a0a7; line-height: 1.5; font-weight: 300; }
+
+    /* ─── PAMR ─── */
+    .pamr-grid { display: grid; grid-template-columns: 300px 1fr; gap: 60px; align-items: center; }
+    .pamr-gauge-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .pamr-svg-wrap { position: relative; width: 220px; height: 220px; }
+    .pamr-svg-wrap svg { transform: rotate(-90deg); }
+
+    .pamr-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+
+    .pamr-score { font-family: 'Barlow Condensed', sans-serif; font-size: 62px; font-weight: 900; color: var(--t1); line-height: 1; }
+    .pamr-score-max { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--t3); letter-spacing: 2px; }
+
+    .pamr-category {
+      font-family: 'Barlow Condensed', sans-serif; font-size: 14px; font-weight: 800;
+      letter-spacing: 3px; text-transform: uppercase; color: var(--blue); margin-top: 4px;
+    }
+
+    .pamr-desc { font-size: 12px; color: var(--t3); text-align: center; max-width: 200px; line-height: 1.5; }
+
+    .pamr-scale { display: flex; flex-direction: column; gap: 12px; }
+
+    .pamr-scale-title {
+      font-family: 'DM Mono', monospace; font-size: 10px;
+      letter-spacing: 3px; text-transform: uppercase; color: var(--t3); margin-bottom: 8px;
+    }
+
+    .scale-row {
+      display: flex; align-items: center; gap: 16px;
+      padding: 10px 16px; border-radius: 8px; border: 1px solid transparent; transition: border-color 0.3s;
+    }
+
+    .scale-row.active { background: var(--s3); border-color: rgba(59,130,246,0.35); }
+
+    .scale-pip { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .scale-range-text { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--t3); min-width: 70px; }
+    .scale-name { font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; flex: 1; }
+    .scale-row.active .scale-name { color: #60a5fa; }
+    .scale-row:not(.active) .scale-name { color: var(--t3); }
+
+    .scale-indicator {
+      font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700;
+      padding: 3px 10px; border-radius: 4px;
+    }
+
+    .scale-row.active .scale-indicator { background: rgba(59,130,246,0.15); color: #60a5fa; }
+
+    /* ─── PERCENTIL ROW ─── */
+    .percentile-section {
+      margin-top: 48px;
+      background: var(--s2); border: 1px solid var(--border); border-radius: var(--radius); padding: 36px;
+    }
+
+    .pct-section-title {
+      font-family: 'DM Mono', monospace; font-size: 10px;
+      letter-spacing: 4px; text-transform: uppercase; color: var(--blue); margin-bottom: 28px;
+    }
+
+    .pct-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+    .pct-card {
+      display: flex; flex-direction: column; gap: 10px;
+    }
+
+    .pct-card-label {
+      font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1px; color: var(--t2);
+    }
+
+    .pct-card-value {
+      font-family: 'Bebas Neue', sans-serif;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 42px; font-weight: 900; line-height: 1; color: var(--t1);
+    }
+
+    .pct-card-value .pct-sym { font-size: 20px; color: var(--t3); }
+
+    .pct-bar-track { height: 4px; background: var(--s4); border-radius: 2px; overflow: hidden; }
+    .pct-bar-fill {
+      height: 100%; width: 0;
+      border-radius: 2px;
+      transition: width 1.4s cubic-bezier(0.16,1,0.3,1);
+    }
+
+    .pct-bar-fill.high { background: linear-gradient(90deg, var(--blue), #60a5fa); }
+    .pct-bar-fill.mid  { background: linear-gradient(90deg, var(--gold), #fbbf24); }
+    .pct-bar-fill.low  { background: linear-gradient(90deg, var(--red), var(--red2)); }
+
+    /* ─── MERCADO ─── */
+    .market-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+    .market-main { display: flex; flex-direction: column; gap: 20px; }
+
+    .market-val-card {
+      background: var(--s2); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 36px; display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+
+    .mv-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--t3); margin-bottom: 12px; }
+    .mv-value { font-family: 'Barlow Condensed', sans-serif; font-size: 56px; font-weight: 900; line-height: 1; color: var(--t1); }
+    .mv-source { font-size: 11px; color: var(--t3); margin-top: 8px; }
+    .mv-arrow { font-size: 28px; color: var(--gold); margin: 4px 0; }
+
+    .mv-proj {
+      background: var(--gold-dim); border: 1px solid rgba(201,148,58,0.3);
+      border-radius: var(--radius); padding: 24px 36px; text-align: center;
+    }
+
+    .mv-proj-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+    .mv-proj-value { font-family: 'Barlow Condensed', sans-serif; font-size: 40px; font-weight: 900; color: var(--gold); line-height: 1; }
+    .mv-proj-note { font-size: 11px; color: rgba(201,148,58,0.6); margin-top: 6px; }
+
+    .market-info { display: flex; flex-direction: column; gap: 16px; }
+
+    .minfo-card { background: var(--s2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 20px 24px; }
+    .minfo-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--t3); margin-bottom: 8px; }
+    .minfo-text { font-size: 13px; color: var(--t2); line-height: 1.6; font-weight: 300; }
+    .minfo-text strong { color: var(--t1); font-weight: 600; }
+
+    /* ─── CONCLUSIÓN ─── */
+    .conclusion-card {
+      background: linear-gradient(135deg, var(--s2) 0%, rgba(10,14,26,0.9) 100%);
+      border: 1px solid rgba(59,130,246,0.18);
+      border-radius: var(--radius); padding: 52px; position: relative; overflow: hidden;
+    }
+
+    .conclusion-card::before {
+      content: ''; position: absolute; top: 0; left: 0;
+      width: 4px; height: 100%; background: var(--blue);
+    }
+
+    .conclusion-card::after {
+      content: '"'; position: absolute; right: 48px; bottom: -20px;
+      font-family: 'Barlow Condensed', sans-serif; font-size: 280px; font-weight: 900;
+      color: rgba(59,130,246,0.04); line-height: 1; pointer-events: none;
+    }
+
+    .conclusion-body { position: relative; z-index: 2; max-width: 820px; }
+    .conclusion-text { font-size: 15px; color: var(--t2); line-height: 1.85; font-weight: 300; }
+    .conclusion-text p + p { margin-top: 18px; }
+    .conclusion-text strong { color: var(--t1); font-weight: 600; }
+
+    .reco-row { display: flex; align-items: center; gap: 16px; margin-top: 36px; flex-wrap: wrap; }
+
+    .reco-badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 32px; border-radius: 6px;
+      font-family: 'Barlow Condensed', sans-serif; font-size: 14px; font-weight: 800;
+      letter-spacing: 4px; text-transform: uppercase;
+    }
+
+    .reco-primary  { background: var(--blue); color: white; }
+    .reco-secondary { background: transparent; border: 2px solid var(--gold); color: var(--gold); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--void); border-top: 1px solid var(--border);
+      padding: 28px 64px; display: flex; justify-content: space-between; align-items: center; gap: 20px;
+    }
+
+    .footer-left { display: flex; align-items: center; gap: 8px; }
+    .footer-linkedin { display: flex; align-items: center; gap: 8px; text-decoration: none; }
+    .footer-linkedin img { width: 22px; height: 22px; display: block; }
+
+    .footer-brand { font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--t1); }
+    .footer-brand span { color: var(--blue); }
+
+    .footer-meta  { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 1px; color: var(--t3); }
+    .footer-conf  { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 2px; color: var(--t3); }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes aUp   { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes aFade { from { opacity: 0; } to { opacity: 1; } }
+
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .hero-main { grid-template-columns: 1fr; padding: 60px 32px 40px; }
+      .hero-right { display: none; }
+      .tactic-grid { grid-template-columns: 1fr; }
+      .pamr-grid { grid-template-columns: 1fr; justify-items: center; }
+      .phys-grid { grid-template-columns: repeat(3, 1fr); }
+      .hero-strip-inner { padding: 16px 32px; flex-wrap: wrap; gap: 8px; }
+      .strip-divider { display: none; }
+      .strip-item { flex-basis: 40%; }
+      .pct-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .section { padding: 64px 24px; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .swot-grid { grid-template-columns: 1fr; }
+      .market-grid { grid-template-columns: 1fr; }
+      .phys-grid { grid-template-columns: repeat(2, 1fr); }
+      footer { padding: 24px; flex-direction: column; text-align: center; }
+      .hero-name { font-size: 72px; }
+      .pct-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-bg-photo"></div>
+    <div class="hero-bg-overlay"></div>
+  </div>
+
+  <div class="hero-main">
+
+    <!-- LEFT -->
+    <div class="hero-left">
+      <div class="hero-eyebrow">■ DaniMoReData Analytics · Informe de Scouting 2026</div>
+
+      <h1 class="hero-name">
+        Johan<br>
+        <span class="surname">Caballero</span>
+      </h1>
+
+      <div class="hero-badges">
+        <span class="badge badge-blue">⚡ Extremo Izquierdo</span>
+        <span class="badge badge-blue">🎯 Extremo Derecho</span>
+        <span class="badge badge-ghost">🇨🇴 Colombia</span>
+        <span class="badge badge-ghost">28 años</span>
+        <span class="badge badge-ghost">#23</span>
+        <span class="badge badge-tier">★ MUY BUENO</span>
+      </div>
+
+      <p class="hero-tagline">
+        "Extremo polivalente con 100+ partidos en primera colombiana, PAMR en el rango
+        MUY BUENO y un perfil físico (1,85 m, pie derecho en EI) que encaja de forma
+        directa en estructuras tácticas modernas"
+      </p>
+
+      <div class="hero-quick">
+        <div class="hq-item">
+          <span class="hq-label">Club</span>
+          <span class="hq-value">Inter Bogotá</span>
+        </div>
+        <div class="hq-item">
+          <span class="hq-label">Valor</span>
+          <span class="hq-value accent">0,35M€</span>
+        </div>
+        <div class="hq-item">
+          <span class="hq-label">PAMR</span>
+          <span class="hq-value accent">2.84</span>
+        </div>
+        <div class="hq-item">
+          <span class="hq-label">Pie</span>
+          <span class="hq-value">Derecho</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT DECORATIVE -->
+    <div class="hero-right">
+      <div class="hero-number-bg">23</div>
+      <div class="hero-card">
+        <div class="hero-card-title">■ Datos de registro</div>
+        <div class="hero-card-stat">
+          <span class="hcs-key">Nombre completo</span>
+          <span class="hcs-val">J.C. Caballero Cristancho</span>
+        </div>
+        <div class="hero-card-stat">
+          <span class="hcs-key">Fecha de nac.</span>
+          <span class="hcs-val">15.05.1998</span>
+        </div>
+        <div class="hero-card-stat">
+          <span class="hcs-key">Origen</span>
+          <span class="hcs-val">Bucaramanga, COL</span>
+        </div>
+        <div class="hero-card-stat">
+          <span class="hcs-key">Altura</span>
+          <span class="hcs-val">1,85 m</span>
+        </div>
+        <div class="hero-card-stat">
+          <span class="hcs-key">Contrato hasta</span>
+          <span class="hcs-val">31.12.2027</span>
+        </div>
+        <div class="hero-card-stat">
+          <span class="hcs-key">Exp. profesional</span>
+          <span class="hcs-val">100+ partidos</span>
+        </div>
+        <div class="hero-card-stat">
+          <span class="hcs-key">PAMR (media)</span>
+          <span class="hcs-val" style="color:#60a5fa">2.84 · MUY BUENO</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STRIP -->
+  <div class="hero-strip">
+    <div class="hero-strip-inner">
+      <div class="strip-item">
+        <span class="strip-label">Fecha nac.</span>
+        <span class="strip-value">15 · MAY · 1998</span>
+      </div>
+      <div class="strip-divider"></div>
+      <div class="strip-item">
+        <span class="strip-label">Origen</span>
+        <span class="strip-value">Bucaramanga · Colombia</span>
+      </div>
+      <div class="strip-divider"></div>
+      <div class="strip-item">
+        <span class="strip-label">Pie dominante</span>
+        <span class="strip-value">Derecho</span>
+      </div>
+      <div class="strip-divider"></div>
+      <div class="strip-item">
+        <span class="strip-label">Contrato</span>
+        <span class="strip-value">Hasta 31 · DIC · 2027</span>
+      </div>
+      <div class="strip-divider"></div>
+      <div class="strip-item">
+        <span class="strip-label">En el club desde</span>
+        <span class="strip-value">01 · ENE · 2026</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     PERFIL TÉCNICO
+══════════════════════════════════════════════ -->
+<section class="section alt">
+  <div class="section-header reveal">
+    <div class="section-tag">02 · Perfil Técnico</div>
+    <h2 class="section-title">Evaluación <em>técnica</em></h2>
+    <div class="blue-rule"></div>
+  </div>
+
+  <div class="skills-note reveal reveal-delay-1">
+    ⚠ Escala 0 – 10 · Estimación basada en observación scouting · Métrica objetiva verificada: PAMR 2.84
+  </div>
+
+  <div class="skills-grid">
+
+    <div class="skill-item reveal reveal-delay-1">
+      <div class="skill-header">
+        <span class="skill-name">Creación de ocasiones</span>
+        <div class="skill-score">
+          <span class="skill-num">8.6</span>
+          <span class="skill-max"> /10</span>
+        </div>
+      </div>
+      <div class="skill-track"><div class="skill-bar" data-w="86"></div></div>
+      <span class="skill-tag">Percentil 86 vs mediapuntas/extremos en liga colombiana — su rasgo más diferencial</span>
+      <div class="skill-extra">
+        <span class="pct-badge pct-high">PERCENTIL 86 · OPORTUNIDADES CREADAS</span>
+      </div>
+    </div>
+
+    <div class="skill-item reveal reveal-delay-2">
+      <div class="skill-header">
+        <span class="skill-name">Duelo aéreo</span>
+        <div class="skill-score">
+          <span class="skill-num">8.0</span>
+          <span class="skill-max"> /10</span>
+        </div>
+      </div>
+      <div class="skill-track"><div class="skill-bar" data-w="80"></div></div>
+      <span class="skill-tag">Percentil 67 para su posición — excepcional para un extremo de 1,85 m con pie derecho en EI</span>
+      <div class="skill-extra">
+        <span class="pct-badge pct-high">PERCENTIL 67 · DUELOS AÉREOS</span>
+      </div>
+    </div>
+
+    <div class="skill-item reveal reveal-delay-3">
+      <div class="skill-header">
+        <span class="skill-name">Regate y conducción</span>
+        <div class="skill-score">
+          <span class="skill-num">7.2</span>
+          <span class="skill-max"> /10</span>
+        </div>
+      </div>
+      <div class="skill-track"><div class="skill-bar" data-w="72"></div></div>
+      <span class="skill-tag">Conduce con el cuerpo como escudo; usa la altura para proteger el balón antes del recorte</span>
+    </div>
+
+    <div class="skill-item reveal reveal-delay-4">
+      <div class="skill-header">
+        <span class="skill-name">Visión y pase final</span>
+        <div class="skill-score">
+          <span class="skill-num">7.8</span>
+          <span class="skill-max"> /10</span>
+        </div>
+      </div>
+      <div class="skill-track"><div class="skill-bar" data-w="78"></div></div>
+      <span class="skill-tag">Alta capacidad generadora; más asistidor que finalizador en su carrera profesional</span>
+    </div>
+
+    <div class="skill-item reveal reveal-delay-2">
+      <div class="skill-header">
+        <span class="skill-name">Finalización</span>
+        <div class="skill-score">
+          <span class="skill-num">6.5</span>
+          <span class="skill-max"> /10</span>
+        </div>
+      </div>
+      <div class="skill-track"><div class="skill-bar" data-w="65"></div></div>
+      <span class="skill-tag">Percentil 19 en disparos — no es su rol principal; prioriza el último pase sobre el remate</span>
+      <div class="skill-extra">
+        <span class="pct-badge pct-low">PERCENTIL 19 · DISPAROS</span>
+      </div>
+    </div>
+
+    <div class="skill-item reveal reveal-delay-3">
+      <div class="skill-header">
+        <span class="skill-name">Polivalencia táctica</span>
+        <div class="skill-score">
+          <span class="skill-num">8.2</span>
+          <span class="skill-max"> /10</span>
+        </div>
+      </div>
+      <div class="skill-track"><div class="skill-bar" data-w="82"></div></div>
+      <span class="skill-tag">Actúa en EI, ED, MCO e incluso como falso 9; adaptabilidad demostrada en 5 clubs distintos</span>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     PERFIL FÍSICO
+══════════════════════════════════════════════ -->
+<section class="section">
+  <div class="section-header reveal">
+    <div class="section-tag">03 · Perfil Físico</div>
+    <h2 class="section-title">Condición <em>atlética</em></h2>
+    <div class="blue-rule"></div>
+  </div>
+
+  <div class="phys-grid">
+
+    <div class="phys-card reveal reveal-delay-1">
+      <span class="phys-icon">📏</span>
+      <span class="phys-label">Altura</span>
+      <div class="phys-value">1,85</div>
+      <div class="phys-sub">metros · Perfil alto para extremo — ventaja en duelos, centros y recuperaciones aéreas</div>
+    </div>
+
+    <div class="phys-card reveal reveal-delay-2">
+      <span class="phys-icon">🦵</span>
+      <span class="phys-label">Pie Dominante</span>
+      <div class="phys-value">Derecho</div>
+      <div class="phys-sub">En EI actúa como extremo invertido con recorte hacia el interior para remate o pase de gol</div>
+    </div>
+
+    <div class="phys-card reveal reveal-delay-3">
+      <span class="phys-icon">⚡</span>
+      <span class="phys-label">Perfil Atlético</span>
+      <div class="phys-value">Potente</div>
+      <div class="phys-sub">Físico imponente que le permite dominar la banda con presencia y protección de balón</div>
+    </div>
+
+    <div class="phys-card reveal reveal-delay-4">
+      <span class="phys-icon">🔋</span>
+      <span class="phys-label">Resistencia</span>
+      <div class="phys-value">Alta</div>
+      <div class="phys-sub">100+ partidos en primera división con participación consistente en los 90 minutos</div>
+    </div>
+
+    <div class="phys-card reveal reveal-delay-5">
+      <span class="phys-icon">🎂</span>
+      <span class="phys-label">Edad</span>
+      <div class="phys-value">28</div>
+      <div class="phys-sub">Años · Pico de madurez deportiva — rendimiento máximo con experiencia contrastada</div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     ANÁLISIS TÁCTICO
+══════════════════════════════════════════════ -->
+<section class="section alt">
+  <div class="section-header reveal">
+    <div class="section-tag">04 · Análisis Táctico</div>
+    <h2 class="section-title">Perfil <em>táctico</em></h2>
+    <div class="blue-rule"></div>
+  </div>
+
+  <div class="tactic-grid">
+
+    <div class="tactic-items">
+
+      <div class="tactic-block reveal reveal-delay-1">
+        <div class="tactic-block-title">■ Tipo de jugador</div>
+        <div class="tactic-block-text">
+          <strong>Extremo izquierdo invertido con pie derecho.</strong> Su perfil principal en Internacional de Bogotá es el carril izquierdo con recorte hacia interior, donde su <strong>1,85 m y pie derecho</strong> generan una combinación inusual: puede rematar desde el interior con su pierna dominante o hacer el centro de zurda en diagonal. FotMob lo clasifica también como ED, MCO y delantero, validando su capacidad de adaptación.
+        </div>
+      </div>
+
+      <div class="tactic-block reveal reveal-delay-2">
+        <div class="tactic-block-title">■ Creación y último tercio</div>
+        <div class="tactic-block-text">
+          Su rasgo más sobresaliente en datos: <strong>percentil 86 en oportunidades creadas</strong> comparado con mediapuntas y extremos de su liga. No es un extremo que busca el gol — es un <strong>generador de peligro sistemático</strong> que combina su altura en zonas de presión con una visión de juego superior a la media. Más de 100 partidos de Primera División avalan la consistencia de este dato.
+        </div>
+      </div>
+
+      <div class="tactic-block reveal reveal-delay-3">
+        <div class="tactic-block-title">■ Movimiento sin balón</div>
+        <div class="tactic-block-text">
+          Caballero combina <strong>dos tipos de movimiento</strong>: el desmarque de profundidad clásico del extremo y el repliegue al espacio interior para recibir de espaldas y girar. Con 1,85 m, su posicionamiento en zonas de balón parado —córners y faltas— también representa un activo real para el equipo receptor.
+        </div>
+      </div>
+
+      <div class="tactic-block reveal reveal-delay-4">
+        <div class="tactic-block-title">■ Rol en sistemas</div>
+        <div class="tactic-block-text">
+          En <strong>4-3-3</strong>: extremo izquierdo inverso o extremo derecho abierto. En <strong>4-2-3-1</strong>: mediapunta lateral izquierdo con libertad para asociarse. En estructuras de <strong>3-4-3 o 3-5-2</strong>: puede actuar como tercer delantero o media punta por la izquierda. Perfil válido para sistemas de alta intensidad que necesiten desequilibrio y presencia física en banda.
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FORMATION DIAGRAM -->
+    <div class="formation-wrap reveal reveal-delay-2">
+      <div class="formation-label">Posicionamiento · 4-3-3</div>
+
+      <div class="field">
+        <svg class="field-lines" width="100%" height="100%" viewBox="0 0 360 300">
+          <circle cx="180" cy="150" r="40" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <line x1="20" y1="150" x2="340" y2="150" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <circle cx="180" cy="150" r="3" fill="rgba(255,255,255,0.08)"/>
+          <rect x="110" y="20" width="140" height="70" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1" rx="2"/>
+          <rect x="148" y="20" width="64" height="28" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1" rx="2"/>
+          <rect x="110" y="210" width="140" height="70" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1" rx="2"/>
+          <rect x="148" y="252" width="64" height="28" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1" rx="2"/>
+        </svg>
+
+        <!-- 4-3-3 positions -->
+        <div class="pdot" style="left:50%;top:92%">GK</div>
+        <div class="pdot" style="left:15%;top:75%">LD</div>
+        <div class="pdot" style="left:37%;top:75%">DC</div>
+        <div class="pdot" style="left:63%;top:75%">DC</div>
+        <div class="pdot" style="left:85%;top:75%">LI</div>
+        <div class="pdot" style="left:27%;top:55%">MC</div>
+        <div class="pdot" style="left:50%;top:50%">MC</div>
+        <div class="pdot" style="left:73%;top:55%">MC</div>
+        <!-- JOHAN CABALLERO HIGHLIGHTED — EI -->
+        <div class="pdot star" style="left:18%;top:26%">★23</div>
+        <div class="pdot" style="left:50%;top:20%">DC</div>
+        <div class="pdot" style="left:82%;top:26%">ED</div>
+      </div>
+
+      <div class="formation-systems">
+        <span class="sys-badge active">4-3-3</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     FORTALEZAS Y DEBILIDADES
+══════════════════════════════════════════════ -->
+<section class="section">
+  <div class="section-header reveal">
+    <div class="section-tag">05 · FODA del Jugador</div>
+    <h2 class="section-title">Fortalezas & <em>Áreas de Mejora</em></h2>
+    <div class="blue-rule"></div>
+  </div>
+
+  <div class="swot-grid">
+
+    <!-- FORTALEZAS -->
+    <div class="swot-card fort reveal reveal-delay-1">
+      <div class="swot-header">
+        <div class="swot-icon">✅</div>
+        <div class="swot-title">Fortalezas</div>
+      </div>
+      <div class="swot-list">
+
+        <div class="swot-item">
+          <div class="swot-bullet fort"></div>
+          <div class="swot-content">
+            <div class="swot-item-title">PAMR 2.84 — rango MUY BUENO consolidado</div>
+            <div class="swot-item-text">El más alto de los tres perfiles analizados. Con 100+ partidos de bagaje profesional, es una puntuación validada sobre una muestra amplia de rendimiento real, no sobre una sola temporada.</div>
+          </div>
+        </div>
+
+        <div class="swot-item">
+          <div class="swot-bullet fort"></div>
+          <div class="swot-content">
+            <div class="swot-item-title">Percentil 86 en oportunidades creadas</div>
+            <div class="swot-item-text">Dato objetivo que supera a la gran mayoría de mediapuntas y extremos de su liga. Un creador de juego de primer nivel en el contexto colombiano con proyección directa a mercados de segunda línea europea.</div>
+          </div>
+        </div>
+
+        <div class="swot-item">
+          <div class="swot-bullet fort"></div>
+          <div class="swot-content">
+            <div class="swot-item-title">Perfil físico diferencial para su posición</div>
+            <div class="swot-item-text">1,85 m con pie derecho en banda izquierda es un perfil buscado en el fútbol europeo moderno. El 67% de duelos aéreos ganados confirma que aprovecha su físico activamente.</div>
+          </div>
+        </div>
+
+        <div class="swot-item">
+          <div class="swot-bullet fort"></div>
+          <div class="swot-content">
+            <div class="swot-item-title">Experiencia y polivalencia probadas</div>
+            <div class="swot-item-text">Bucaramanga, Santa Fe, Bucaramanga, Águilas Doradas e Inter Bogotá. Cinco clubs distintos, adaptación demostrada en múltiples contextos tácticos y cinco posiciones diferentes.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ÁREAS DE MEJORA -->
+    <div class="swot-card deb reveal reveal-delay-2">
+      <div class="swot-header">
+        <div class="swot-icon">⚠️</div>
+        <div class="swot-title">Áreas de Mejora</div>
+      </div>
+      <div class="swot-list">
+
+        <div class="swot-item">
+          <div class="swot-bullet deb"></div>
+          <div class="swot-content">
+            <div class="swot-item-title">Perfil goleador bajo (percentil 19 en disparos)</div>
+            <div class="swot-item-text">No es un jugador que remata con frecuencia. En entornos donde el extremo izquierdo debe complementar la producción goleadora, esto puede ser una limitación táctica para el entrenador.</div>
+          </div>
+        </div>
+
+        <div class="swot-item">
+          <div class="swot-bullet deb"></div>
+          <div class="swot-content">
+            <div class="swot-item-title">Edad: 28 años — ventana de reventa limitada</div>
+            <div class="swot-item-text">A diferencia de los perfiles de 22–24 años, la plusvalía potencial en un escenario de traspaso es menor. El interés debe estar orientado a rendimiento inmediato, no a reventa.</div>
+          </div>
+        </div>
+
+        <div class="swot-item">
+          <div class="swot-bullet deb"></div>
+          <div class="swot-content">
+            <div class="swot-item-title">Adaptación al pressing europeo de alta intensidad</div>
+            <div class="swot-item-text">Su físico favorece la adaptación, pero la velocidad defensiva de ligas como la Segunda española o la Eredivisie exigirá un periodo de ajuste. La experiencia acumulada es su principal ventaja en este punto.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     PAMR
+══════════════════════════════════════════════ -->
+<section class="section alt">
+  <div class="section-header reveal">
+    <div class="section-tag">06 · Métrica Objetiva</div>
+    <h2 class="section-title">PAMR · Player Adjusted <em>Match Rating</em></h2>
+    <div class="blue-rule"></div>
+  </div>
+
+  <div class="pamr-grid">
+
+    <div class="pamr-gauge-wrap reveal reveal-delay-1">
+      <div class="pamr-svg-wrap">
+        <svg viewBox="0 0 220 220" width="220" height="220">
+          <circle cx="110" cy="110" r="90"
+            fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="12"
+            stroke-dasharray="565.49" stroke-dashoffset="0" stroke-linecap="round"/>
+          <circle class="pamr-arc" cx="110" cy="110" r="90"
+            fill="none" stroke="url(#pamrGrad2)" stroke-width="12" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="pamrGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#3b82f6"/>
+              <stop offset="100%" stop-color="#60a5fa"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="pamr-overlay">
+          <div class="pamr-score">2.84</div>
+          <div class="pamr-score-max">/ 4.0</div>
+          <div class="pamr-category">MUY BUENO</div>
+        </div>
+      </div>
+      <div class="pamr-desc">Media calculada sobre 100+ partidos en primera división colombiana</div>
+    </div>
+
+    <div class="pamr-scale reveal reveal-delay-2">
+      <div class="pamr-scale-title">■ Escala de referencia · PAMR</div>
+
+      <div class="scale-row">
+        <div class="scale-pip" style="background:#ef4444"></div>
+        <div class="scale-range-text">1.0 – 1.3</div>
+        <div class="scale-name">Malo</div>
+      </div>
+
+      <div class="scale-row">
+        <div class="scale-pip" style="background:#f97316"></div>
+        <div class="scale-range-text">1.4 – 1.9</div>
+        <div class="scale-name">Discreto</div>
+      </div>
+
+      <div class="scale-row">
+        <div class="scale-pip" style="background:#22c55e"></div>
+        <div class="scale-range-text">2.0 – 2.6</div>
+        <div class="scale-name">Bueno</div>
+      </div>
+
+      <div class="scale-row active">
+        <div class="scale-pip" style="background:#3b82f6"></div>
+        <div class="scale-range-text">2.7 – 3.3</div>
+        <div class="scale-name">Muy Bueno</div>
+        <div class="scale-indicator">▶ 2.84</div>
+      </div>
+
+      <div class="scale-row">
+        <div class="scale-pip" style="background:#c9943a"></div>
+        <div class="scale-range-text">3.4 – 4.0</div>
+        <div class="scale-name">Top</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Percentile breakdown -->
+  <div class="percentile-section reveal reveal-delay-3">
+    <div class="pct-section-title">■ Datos de rendimiento · Percentiles vs posición (FotMob)</div>
+    <div class="pct-grid">
+
+      <div class="pct-card">
+        <div class="pct-card-label">Oportunidades creadas</div>
+        <div class="pct-card-value">86<span class="pct-sym"> pct</span></div>
+        <div class="pct-bar-track"><div class="pct-bar-fill high" data-w="86"></div></div>
+      </div>
+
+      <div class="pct-card">
+        <div class="pct-card-label">Duelos aéreos ganados</div>
+        <div class="pct-card-value">67<span class="pct-sym"> pct</span></div>
+        <div class="pct-bar-track"><div class="pct-bar-fill high" data-w="67"></div></div>
+      </div>
+
+      <div class="pct-card">
+        <div class="pct-card-label">Acciones defensivas</div>
+        <div class="pct-card-value">20<span class="pct-sym"> pct</span></div>
+        <div class="pct-bar-track"><div class="pct-bar-fill low" data-w="20"></div></div>
+      </div>
+
+      <div class="pct-card">
+        <div class="pct-card-label">Toques (participación)</div>
+        <div class="pct-card-value">53<span class="pct-sym"> pct</span></div>
+        <div class="pct-bar-track"><div class="pct-bar-fill mid" data-w="53"></div></div>
+      </div>
+
+      <div class="pct-card">
+        <div class="pct-card-label">Disparos intentados</div>
+        <div class="pct-card-value">29<span class="pct-sym"> pct</span></div>
+        <div class="pct-bar-track"><div class="pct-bar-fill low" data-w="29"></div></div>
+      </div>
+
+      <div class="pct-card">
+        <div class="pct-card-label">Goles</div>
+        <div class="pct-card-value">19<span class="pct-sym"> pct</span></div>
+        <div class="pct-bar-track"><div class="pct-bar-fill low" data-w="19"></div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     POTENCIAL DE MERCADO
+══════════════════════════════════════════════ -->
+<section class="section">
+  <div class="section-header reveal">
+    <div class="section-tag">07 · Potencial de Mercado</div>
+    <h2 class="section-title">Valoración & <em>Proyección</em></h2>
+    <div class="blue-rule"></div>
+  </div>
+
+  <div class="market-grid">
+
+    <div class="market-main reveal reveal-delay-1">
+      <div class="market-val-card">
+        <div class="mv-label">■ Valor actual · Transfermarkt</div>
+        <div class="mv-value">0,35M€</div>
+        <div class="mv-source">Mercado colombiano · Liga BetPlay Dimayor</div>
+      </div>
+      <div class="mv-arrow">↑</div>
+      <div class="mv-proj">
+        <div class="mv-proj-label">■ Proyección 12–24 meses</div>
+        <div class="mv-proj-value">0,6 – 1,2M€</div>
+        <div class="mv-proj-note">Escenario realista con incorporación a liga europea de segundo nivel o liga brasileña/argentina</div>
+      </div>
+    </div>
+
+    <div class="market-info reveal reveal-delay-2">
+
+      <div class="minfo-card">
+        <div class="minfo-label">■ Propuesta de valor única</div>
+        <div class="minfo-text">
+          Caballero combina tres atributos difíciles de encontrar juntos: <strong>PAMR 2.84 (MUY BUENO)</strong>, <strong>1,85 m de altura</strong> y <strong>percentil 86 en creación de ocasiones</strong>. Para un club europeo que busca un extremo izquierdo que domine en bandas físicas y genere juego, el precio de 0,35M€ es claramente infravalorado.
+        </div>
+      </div>
+
+      <div class="minfo-card">
+        <div class="minfo-label">■ Perfil de destino óptimo</div>
+        <div class="minfo-text">
+          A sus <strong>28 años</strong>, el perfil ideal de destino es un club que busque impacto inmediato en plantilla: <strong>Segunda División española, Eredivisie, Liga portuguesa o club de Brasil Série A/B</strong>. No es un proyecto de desarrollo — es un activo de <strong>rendimiento garantizado a corto plazo</strong>.
+        </div>
+      </div>
+
+      <div class="minfo-card">
+        <div class="minfo-label">■ Contrato y situación</div>
+        <div class="minfo-text">
+          Contrato <strong>hasta el 31/12/2027</strong> con Internacional de Bogotá. Fichado en enero 2026, lleva 6 meses en el club. La estabilidad contractual es un factor positivo para la negociación: no hay urgencia de venta, lo que permite planificar un traspaso en la ventana de verano 2026 o enero 2027 en condiciones ordenadas.
+        </div>
+      </div>
+
+      <div class="minfo-card">
+        <div class="minfo-label">■ Comparación de perfil</div>
+        <div class="minfo-text">
+          Extremo izquierdo colombiano alto con pie derecho, creador de juego, experiencia en primera división. Perfil análogo (sin equiparar nivel) a la tipología de <strong>extremo generador de segunda línea europea</strong> que ciertos mercados como Portugal, Bélgica o Polonia buscan activamente como incorporación de bajo coste y alto impacto inmediato.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     CONCLUSIÓN DE SCOUTING
+══════════════════════════════════════════════ -->
+<section class="section alt">
+  <div class="section-header reveal">
+    <div class="section-tag">08 · Veredicto Final</div>
+    <h2 class="section-title">Conclusión de <em>Scouting</em></h2>
+    <div class="blue-rule"></div>
+  </div>
+
+  <div class="conclusion-card reveal">
+    <div class="conclusion-body">
+
+      <div class="conclusion-text">
+        <p>
+          <strong>Johan Camilo Caballero Cristancho</strong> es el perfil de mayor madurez y menor riesgo técnico de los analizados en esta serie de informes. Con <strong>28 años, más de 100 partidos en primera colombiana</strong> y un bagaje que incluye clubs como Atlético Bucaramanga, Independiente Santa Fe y Águilas Doradas, su rendimiento no es una promesa — es una realidad contrastada a lo largo de varios ciclos competitivos.
+        </p>
+        <p>
+          Su <strong>PAMR de 2.84 lo posiciona en el rango MUY BUENO (2.7–3.3)</strong>, el más alto de los tres perfiles analizados y una puntuación que se acerca ya al umbral del nivel TOP (3.4). Este dato, combinado con el <strong>percentil 86 en oportunidades creadas</strong>, dibuja el retrato de un jugador que entiende el juego ofensivo con una inteligencia táctica por encima de la media de su contexto competitivo.
+        </p>
+        <p>
+          Su perfil físico — <strong>1,85 m, pie derecho jugando por la banda izquierda</strong> — no es una curiosidad estadística: es una ventaja táctica real. El 67% de duelos aéreos ganados confirma que utiliza su físico activamente en el juego, convirtiéndolo en un extremo con dimensión aérea inusual para su posición. En el fútbol europeo moderno, donde los extremos con altura y pase de gol son demandados en estructuras de pressing alto, este perfil tiene demanda directa.
+        </p>
+        <p>
+          La propuesta es clara: <strong>0,35M€ por un jugador con PAMR MUY BUENO, percentil 86 en creación y 100+ partidos de primera división</strong>. La relación entre valor de mercado y rendimiento real lo convierte en el activo con mejor ecuación calidad/precio de los analizados. Se recomienda <strong>activar negociación inmediata con Internacional de Bogotá</strong> para la ventana de verano 2026.
+        </p>
+      </div>
+
+      <div class="reco-row">
+        <div class="reco-badge reco-primary">
+          🔵 Negociación Inmediata
+        </div>
+        <div class="reco-badge reco-secondary">
+          ★ Prioridad Máxima · Verano 2026
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-left">
+    <a href="https://www.linkedin.com/in/danielfootballdata"
+       target="_blank" rel="noopener noreferrer"
+       class="footer-linkedin">
+      <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn">
+    </a>
+    <div class="footer-brand">
+      Dani<span>Moredata</span> Analytics
+    </div>
+  </div>
+
+  <div class="footer-meta">
+    Informe generado · 2026 · Uso interno — Dirección Deportiva
+  </div>
+
+  <div class="footer-conf">🔒 Confidencial</div>
+</footer>
+
+
+<!-- ══════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════ -->
+<script>
+  /* ── Scroll reveal ── */
+  const reveals = document.querySelectorAll('.reveal');
+  const ro = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => ro.observe(el));
+
+  /* ── Skill bars ── */
+  const bars = document.querySelectorAll('.skill-bar');
+  const barObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const w = e.target.getAttribute('data-w');
+        setTimeout(() => { e.target.style.width = w + '%'; }, 120);
+        barObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  bars.forEach(b => barObs.observe(b));
+
+  /* ── Percentile bars ── */
+  const pctBars = document.querySelectorAll('.pct-bar-fill');
+  const pctObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const w = e.target.getAttribute('data-w');
+        setTimeout(() => { e.target.style.width = w + '%'; }, 200);
+        pctObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  pctBars.forEach(b => pctObs.observe(b));
+
+  /* ── PAMR SVG arc animation ── */
+  const arc = document.querySelector('.pamr-arc');
+  if (arc) {
+    const circ   = 2 * Math.PI * 90;
+    const pamr   = 2.84;
+    const maxVal = 4.0;
+    const target = circ * (1 - pamr / maxVal);
+
+    arc.style.strokeDasharray  = circ;
+    arc.style.strokeDashoffset = circ;
+
+    const arcObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          setTimeout(() => {
+            arc.style.transition = 'stroke-dashoffset 2.2s cubic-bezier(0.16, 1, 0.3, 1)';
+            arc.style.strokeDashoffset = target;
+          }, 200);
+          arcObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    arcObs.observe(arc);
+  }
+
+  /* ── Phys cards stagger ── */
+  document.querySelectorAll('.phys-card').forEach((c, i) => {
+    c.style.transitionDelay = (i * 0.08) + 's';
+  });
+
+  /* ── Hero photo parallax ── */
+  window.addEventListener('scroll', () => {
+    const heroBgPhoto = document.querySelector('.hero-bg-photo');
+    if (heroBgPhoto) {
+      heroBgPhoto.style.transform = `translateY(${window.scrollY * 0.12}px)`;
+    }
+  }, { passive: true });
+
+  /* ── Formation dot hover ── */
+  document.querySelectorAll('.pdot').forEach(dot => {
+    dot.addEventListener('mouseenter', () => { dot.style.transform = 'translate(-50%,-50%) scale(1.3)'; });
+    dot.addEventListener('mouseleave', () => { dot.style.transform = 'translate(-50%,-50%) scale(1)'; });
+  });
+
+  /* ── Formation system badge switch ── */
+  document.querySelectorAll('.sys-badge').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.sys-badge').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
