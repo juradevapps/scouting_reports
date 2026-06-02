@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Scouting Report · Samuel Velásquez · DaniMoReData Analytics 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Outfit:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: #050508;
+      color: #eeeef5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :root {
+      --void:     #050508;
+      --s1:       #0c0c14;
+      --s2:       #121220;
+      --s3:       #1a1a2a;
+      --s4:       #222235;
+      --red:      #e41b2f;
+      --red2:     #ff3349;
+      --red-dim:  rgba(228,27,47,0.12);
+      --red-glow: rgba(228,27,47,0.3);
+      --gold:     #c9943a;
+      --gold-dim: rgba(201,148,58,0.15);
+      --green:    #22c55e;
+      --blue:     #3b82f6;
+      --t1:       #f0f0f8;
+      --t2:       #9898b8;
+      --t3:       #44445a;
+      --border:   rgba(255,255,255,0.06);
+      --radius:   12px;
+      --radius-sm: 8px;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--void); }
+    ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 3px; }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--red) 0%, var(--red2) 50%, var(--red) 100%);
+      z-index: 1000;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(105deg, rgba(5,5,8,0.98) 0%, rgba(5,5,8,0.90) 45%, rgba(5,5,8,0.55) 75%, rgba(5,5,8,0.22) 100%),
+        url('https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=1800&q=80') center/cover no-repeat;
+      z-index: 0;
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .hero-main {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: flex-end;
+      min-height: calc(100vh - 72px);
+      padding: 80px 64px 60px;
+    }
+
+    .hero-left { display: flex; flex-direction: column; }
+
+    .hero-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: aUp 0.7s ease 0.1s forwards;
+    }
+
+    .hero-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(64px, 9vw, 124px);
+      line-height: 0.88;
+      text-transform: uppercase;
+      letter-spacing: -1px;
+      color: var(--t1);
+      opacity: 0;
+      animation: aUp 0.7s ease 0.3s forwards;
+    }
+
+    .hero-name .surname {
+      display: block;
+      color: var(--red);
+      text-shadow: 0 0 60px rgba(228,27,47,0.4);
+    }
+
+    .hero-badges {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      opacity: 0;
+      animation: aUp 0.7s ease 0.5s forwards;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 4px;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .badge-red   { background: var(--red-dim); border: 1px solid rgba(228,27,47,0.35); color: var(--red2); }
+    .badge-ghost { background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--t2); }
+    .badge-blue  { background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.3); color: var(--blue); }
+
+    .hero-tagline {
+      margin-top: 28px;
+      font-size: 16px;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--t2);
+      line-height: 1.6;
+      max-width: 520px;
+      border-left: 3px solid var(--red);
+      padding-left: 18px;
+      opacity: 0;
+      animation: aUp 0.7s ease 0.7s forwards;
+    }
+
+    .hero-quick {
+      margin-top: 44px;
+      display: flex;
+      gap: 36px;
+      opacity: 0;
+      animation: aUp 0.7s ease 0.9s forwards;
+    }
+
+    .hq-item { display: flex; flex-direction: column; }
+
+    .hq-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--t3);
+      margin-bottom: 5px;
+    }
+
+    .hq-value {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--t1);
+      line-height: 1;
+    }
+
+    .hq-value.accent { color: var(--red); }
+    .hq-value.blue   { color: var(--blue); }
+
+    .hero-right {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding-bottom: 60px;
+      opacity: 0;
+      animation: aFade 1.2s ease 0.6s forwards;
+    }
+
+    .hero-number-bg {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 340px;
+      line-height: 1;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(228,27,47,0.12);
+      user-select: none;
+      position: absolute;
+      right: -20px;
+      bottom: 20px;
+      z-index: 0;
+    }
+
+    .hero-card {
+      position: relative;
+      z-index: 2;
+      background: rgba(12,12,20,0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(228,27,47,0.2);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      min-width: 260px;
+    }
+
+    .hero-card-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 16px;
+    }
+
+    .hero-card-stat {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-card-stat:last-child { border-bottom: none; }
+
+    .hcs-key {
+      font-size: 12px;
+      color: #a0a0a7;
+      letter-spacing: 1px;
+    }
+
+    .hcs-val {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--t1);
+    }
+
+    /* — Hero strip — */
+    .hero-strip {
+      position: relative;
+      z-index: 5;
+      background: var(--red);
+      overflow: hidden;
+    }
+
+    .hero-strip::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(0,0,0,0.2) 0%, transparent 50%, rgba(0,0,0,0.1) 100%);
+    }
+
+    .hero-strip-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      padding: 16px 64px;
+      gap: 0;
+    }
+
+    .strip-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 28px;
+      flex: 1;
+    }
+
+    .strip-item:first-child { padding-left: 0; }
+    .strip-item:last-child  { padding-right: 0; }
+
+    .strip-divider {
+      width: 1px;
+      height: 20px;
+      background: rgba(255,255,255,0.3);
+      flex-shrink: 0;
+    }
+
+    .strip-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.65;
+    }
+
+    .strip-value {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* ─── SECTION COMMON ─── */
+    .section { padding: 88px 64px; }
+    .section.alt { background: var(--s1); }
+
+    .section-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 52px;
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1;
+      color: var(--t1);
+    }
+
+    .section-title em { color: var(--red); font-style: normal; }
+    .section-header { margin-bottom: 52px; }
+
+    .red-rule { width: 44px; height: 3px; background: var(--red); margin: 14px 0 0; }
+
+    /* ─── SITUACIÓN CONTRACTUAL ─── */
+    .contract-banner {
+      margin-bottom: 40px;
+      background: var(--s2);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--blue);
+      border-radius: var(--radius-sm);
+      padding: 22px 28px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .cb-item { display: flex; flex-direction: column; gap: 4px; }
+
+    .cb-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--t3);
+    }
+
+    .cb-value {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--t1);
+      line-height: 1.1;
+    }
+
+    .cb-value.highlight { color: var(--blue); }
+    .cb-value.warn      { color: var(--gold); }
+
+    /* ─── SKILLS ─── */
+    .skills-note {
+      margin-bottom: 32px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201,148,58,0.1);
+      border: 1px solid rgba(201,148,58,0.25);
+      border-radius: 4px;
+      padding: 6px 14px;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1px;
+      color: var(--gold);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px 60px;
+    }
+
+    .skill-item { display: flex; flex-direction: column; gap: 10px; }
+
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .skill-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--t1);
+    }
+
+    .skill-score { display: flex; align-items: baseline; gap: 3px; }
+
+    .skill-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--red);
+    }
+
+    .skill-max {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--t3);
+    }
+
+    .skill-track {
+      height: 5px;
+      background: var(--s4);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .skill-bar {
+      height: 100%;
+      width: 0;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--red) 0%, var(--red2) 100%);
+      transition: width 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+
+    .skill-bar::after {
+      content: '';
+      position: absolute;
+      right: 0; top: 0; bottom: 0;
+      width: 6px;
+      background: white;
+      border-radius: 2px;
+      opacity: 0.6;
+    }
+
+    .skill-tag { font-size: 12px; color: #a0a0a7; font-weight: 400; }
+
+    /* ─── STAT CHIPS ─── */
+    .stat-chips-wrap {
+      margin-top: 44px;
+      padding-top: 36px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-chips-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 18px;
+    }
+
+    .stat-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .stat-chip {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--s3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 20px;
+      min-width: 90px;
+      text-align: center;
+    }
+
+    .stat-chip-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--t1);
+      line-height: 1;
+    }
+
+    .stat-chip-num.accent { color: var(--red); }
+    .stat-chip-num.gold   { color: var(--gold); }
+    .stat-chip-num.green  { color: var(--green); }
+    .stat-chip-num.blue   { color: var(--blue); }
+
+    .stat-chip-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #a0a0a7;
+      margin-top: 5px;
+    }
+
+    .stat-chip-sub {
+      font-size: 9px;
+      color: #a0a0a7;
+      margin-top: 3px;
+    }
+
+    /* ─── PHYSICAL ─── */
+    .phys-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    .phys-card {
+      background: var(--s2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+      cursor: default;
+    }
+
+    .phys-card:hover {
+      border-color: rgba(228,27,47,0.4);
+      transform: translateY(-5px);
+    }
+
+    .phys-icon { font-size: 28px; margin-bottom: 20px; display: block; }
+
+    .phys-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #a0a0a7;
+      margin-bottom: 8px;
+    }
+
+    .phys-value {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--t1);
+      line-height: 1;
+    }
+
+    .phys-sub { font-size: 11px; color: var(--t2); margin-top: 6px; line-height: 1.4; }
+
+    /* ─── TÁCTICO ─── */
+    .tactic-grid {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .tactic-items { display: flex; flex-direction: column; gap: 28px; }
+
+    .tactic-block { border-left: 2px solid var(--red); padding-left: 22px; }
+
+    .tactic-block-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 8px;
+    }
+
+    .tactic-block-text { font-size: 14px; color: var(--t2); line-height: 1.7; font-weight: 300; }
+    .tactic-block-text strong { color: var(--t1); font-weight: 600; }
+
+    .formation-wrap {
+      background: var(--s2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .formation-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--t3);
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .field {
+      position: relative;
+      background: linear-gradient(180deg, #091a0e 0%, #0b2012 100%);
+      border-radius: 8px;
+      height: 300px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255,255,255,0.04);
+      overflow: hidden;
+    }
+
+    .field-lines { position: absolute; inset: 0; }
+
+    .pdot {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 7px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.4);
+      transform: translate(-50%,-50%);
+      transition: transform 0.3s;
+    }
+
+    .pdot.star {
+      width: 32px;
+      height: 32px;
+      background: var(--red);
+      border-color: var(--red2);
+      color: white;
+      font-size: 9px;
+      box-shadow: 0 0 20px var(--red-glow), 0 0 40px rgba(228,27,47,0.2);
+      z-index: 3;
+      animation: pulse 2s ease infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 20px var(--red-glow), 0 0 40px rgba(228,27,47,0.2); }
+      50%       { box-shadow: 0 0 30px var(--red-glow), 0 0 60px rgba(228,27,47,0.35); }
+    }
+
+    .formation-systems { display: flex; gap: 8px; justify-content: center; }
+
+    .sys-badge {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      color: var(--t3);
+      cursor: pointer;
+    }
+
+    .sys-badge.active {
+      border-color: rgba(228,27,47,0.4);
+      color: var(--red);
+      background: var(--red-dim);
+    }
+
+    /* ─── SWOT ─── */
+    .swot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+    .swot-card {
+      background: var(--s2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
+    }
+
+    .swot-card.fort { border-top: 3px solid var(--green); }
+    .swot-card.deb  { border-top: 3px solid var(--red); }
+
+    .swot-header { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+
+    .swot-icon {
+      width: 40px; height: 40px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .swot-card.fort .swot-icon { background: rgba(34,197,94,0.12); }
+    .swot-card.deb  .swot-icon { background: var(--red-dim); }
+
+    .swot-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .swot-card.fort .swot-title { color: var(--green); }
+    .swot-card.deb  .swot-title { color: var(--red); }
+
+    .swot-list { display: flex; flex-direction: column; }
+
+    .swot-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .swot-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .swot-bullet { width: 5px; height: 5px; border-radius: 50%; margin-top: 8px; flex-shrink: 0; }
+    .fort .swot-bullet { background: var(--green); }
+    .deb  .swot-bullet { background: var(--red); }
+
+    .swot-item-title { font-size: 13px; font-weight: 600; color: var(--t1); margin-bottom: 3px; }
+    .swot-item-text  { font-size: 12px; color: #a0a0a7; line-height: 1.5; font-weight: 300; }
+
+    /* ─── PAMR ─── */
+    .pamr-grid { display: grid; grid-template-columns: 300px 1fr; gap: 60px; align-items: center; }
+
+    .pamr-gauge-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+
+    .pamr-svg-wrap { position: relative; width: 220px; height: 220px; }
+    .pamr-svg-wrap svg { transform: rotate(-90deg); }
+
+    .pamr-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .pamr-score { font-family: 'Barlow Condensed', sans-serif; font-size: 62px; font-weight: 900; color: var(--t1); line-height: 1; }
+    .pamr-score-max { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--t3); letter-spacing: 2px; }
+    .pamr-category  { font-family: 'Barlow Condensed', sans-serif; font-size: 14px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--green); margin-top: 4px; }
+    .pamr-desc { font-size: 12px; color: #a0a0a7; text-align: center; max-width: 200px; line-height: 1.5; }
+
+    .pamr-scale { display: flex; flex-direction: column; gap: 12px; }
+
+    .pamr-scale-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #a0a0a7;
+      margin-bottom: 8px;
+    }
+
+    .scale-row { display: flex; align-items: center; gap: 16px; padding: 10px 16px; border-radius: 8px; border: 1px solid transparent; }
+    .scale-row.active { background: var(--s3); border-color: rgba(34,197,94,0.3); }
+
+    .scale-pip { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+    .scale-range-text { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--t3); min-width: 70px; }
+
+    .scale-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      flex: 1;
+    }
+
+    .scale-row.active .scale-name     { color: var(--green); }
+    .scale-row:not(.active) .scale-name { color: var(--t3); }
+
+    .scale-indicator { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 4px; }
+    .scale-row.active .scale-indicator { background: rgba(34,197,94,0.15); color: var(--green); }
+
+    /* ─── MERCADO ─── */
+    .market-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+
+    .market-main { display: flex; flex-direction: column; gap: 20px; }
+
+    .market-val-card {
+      background: var(--s2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .mv-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #a0a0a7; margin-bottom: 12px; }
+    .mv-value { font-family: 'Barlow Condensed', sans-serif; font-size: 56px; font-weight: 900; line-height: 1; color: var(--t1); }
+    .mv-source { font-size: 11px; color: #a0a0a7; margin-top: 8px; }
+    .mv-arrow  { font-size: 28px; color: var(--gold); margin: 4px 0; text-align: center; }
+
+    .mv-proj {
+      background: var(--gold-dim);
+      border: 1px solid rgba(201,148,58,0.3);
+      border-radius: var(--radius);
+      padding: 24px 36px;
+      text-align: center;
+    }
+
+    .mv-proj-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+    .mv-proj-value { font-family: 'Barlow Condensed', sans-serif; font-size: 40px; font-weight: 900; color: var(--gold); line-height: 1; }
+    .mv-proj-note  { font-size: 11px; color: rgba(201,148,58,0.6); margin-top: 6px; }
+
+    .market-info { display: flex; flex-direction: column; gap: 16px; }
+
+    .minfo-card { background: var(--s2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 20px 24px; }
+
+    .minfo-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #a0a0a7; margin-bottom: 8px; }
+    .minfo-text  { font-size: 13px; color: var(--t2); line-height: 1.6; font-weight: 300; }
+    .minfo-text strong { color: var(--t1); font-weight: 600; }
+
+    /* ─── CONCLUSIÓN ─── */
+    .conclusion-card {
+      background: linear-gradient(135deg, var(--s2) 0%, rgba(20,10,18,0.8) 100%);
+      border: 1px solid rgba(228,27,47,0.18);
+      border-radius: var(--radius);
+      padding: 52px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .conclusion-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: var(--red);
+    }
+
+    .conclusion-card::after {
+      content: '"';
+      position: absolute;
+      right: 48px;
+      bottom: -20px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 280px;
+      font-weight: 900;
+      color: rgba(228,27,47,0.04);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .conclusion-body { position: relative; z-index: 2; max-width: 820px; }
+
+    .conclusion-text { font-size: 15px; color: var(--t2); line-height: 1.85; font-weight: 300; }
+    .conclusion-text p + p { margin-top: 18px; }
+    .conclusion-text strong { color: var(--t1); font-weight: 600; }
+
+    .reco-row { display: flex; align-items: center; gap: 16px; margin-top: 36px; flex-wrap: wrap; }
+
+    .reco-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 32px;
+      border-radius: 6px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    .reco-primary   { background: var(--red);   color: white; }
+    .reco-secondary { background: transparent; border: 2px solid var(--gold); color: var(--gold); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--void);
+      border-top: 1px solid var(--border);
+      padding: 28px 64px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-left { display: flex; align-items: center; gap: 14px; }
+
+    .footer-linkedin { display: flex; align-items: center; opacity: 0.5; transition: opacity 0.2s; }
+    .footer-linkedin:hover { opacity: 1; }
+
+    .footer-brand { font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--t1); }
+    .footer-brand span { color: var(--red); }
+
+    .footer-meta { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 1px; color: var(--t3); }
+    .footer-conf { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 2px; color: var(--t3); }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes aUp  { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes aFade{ from { opacity:0; } to { opacity:1; } }
+
+    .reveal { opacity:0; transform:translateY(32px); transition:opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.in { opacity:1; transform:translateY(0); }
+
+    .reveal-delay-1 { transition-delay:0.1s; }
+    .reveal-delay-2 { transition-delay:0.2s; }
+    .reveal-delay-3 { transition-delay:0.3s; }
+    .reveal-delay-4 { transition-delay:0.4s; }
+    .reveal-delay-5 { transition-delay:0.5s; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .hero-main { grid-template-columns:1fr; padding:60px 32px 40px; }
+      .hero-right { display:none; }
+      .tactic-grid { grid-template-columns:1fr; }
+      .pamr-grid { grid-template-columns:1fr; justify-items:center; }
+      .phys-grid { grid-template-columns:repeat(3,1fr); }
+      .hero-strip-inner { padding:16px 32px; flex-wrap:wrap; gap:8px; }
+      .strip-divider { display:none; }
+      .strip-item { flex-basis:40%; }
+      .contract-banner { grid-template-columns:repeat(2,1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .section { padding:64px 24px; }
+      .skills-grid { grid-template-columns:1fr; }
+      .swot-grid { grid-template-columns:1fr; }
+      .market-grid { grid-template-columns:1fr; }
+      .phys-grid { grid-template-columns:repeat(2,1fr); }
+      footer { padding:24px; flex-direction:column; text-align:center; }
+      .footer-left { justify-content:center; }
+      .hero-strip-inner { padding:12px 24px; }
+      .conclusion-card { padding:32px 24px; }
+      .hero-name { font-size:72px; }
+      .contract-banner { grid-template-columns:1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <div class="hero-main">
+
+    <div class="hero-left">
+      <div class="hero-eyebrow">■ DaniMoReData Analytics · Informe de Scouting 2026</div>
+
+      <h1 class="hero-name">
+        Samuel<br>
+        <span class="surname">Velásquez</span>
+      </h1>
+
+      <div class="hero-badges">
+        <span class="badge badge-red">🛡 Lateral Izquierdo</span>
+        <span class="badge badge-red">↑ Perfil Ofensivo</span>
+        <span class="badge badge-ghost">🇨🇴 Colombia</span>
+        <span class="badge badge-ghost">23 años</span>
+        <span class="badge badge-blue">🌐 Internacional COL A · Sub-23</span>
+      </div>
+
+      <p class="hero-tagline">
+        "Lateral zurdo de perfil ofensivo: se proyecta con decisión, libera la banda
+        al extremo y regresa con orden — internacional absoluto con Colombia A
+        y referencia del puesto en la Liga BetPlay"
+      </p>
+
+      <div class="hero-quick">
+        <div class="hq-item">
+          <span class="hq-label">Club</span>
+          <span class="hq-value">Atl. Nacional</span>
+        </div>
+        <div class="hq-item">
+          <span class="hq-label">Valor TM</span>
+          <span class="hq-value accent">0,90M€</span>
+        </div>
+        <div class="hq-item">
+          <span class="hq-label">PAMR</span>
+          <span class="hq-value accent">2.10</span>
+        </div>
+        <div class="hq-item">
+          <span class="hq-label">Cto. hasta</span>
+          <span class="hq-value blue">DIC 2026</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-number-bg">33</div>
+      <div class="hero-card">
+        <div class="hero-card-title">■ Datos de registro</div>
+        <div class="hero-card-stat">
+          <span class="hcs-key">Nombre completo</span>
+          <span class="hcs-val">S. Velásquez Uribe</span>
+        </div>
+        <div class="hero-card-stat">
+          <span class="hcs-key">Fecha de nac.</span>
+          <span class="hcs-val">29.05.2003</span>
+        </div>
+        <div class="hero-card-stat">
+          <span class="hcs-key">Origen</span>
+          <span class="hcs-val">Medellín, COL</span>
+        </div>
+        <div class="hero-card-stat">
+          <span class="hcs-key">Altura</span>
+          <span class="hcs-val">1,74 m</span>
+        </div>
+        <div class="hero-card-stat">
+          <span class="hcs-key">Pie dominante</span>
+          <span class="hcs-val">Izquierdo</span>
+        </div>
+        <div class="hero-card-stat">
+          <span class="hcs-key">Club actual</span>
+          <span class="hcs-val">Atlético Nacional</span>
+        </div>
+        <div class="hero-card-stat">
+          <span class="hcs-key">Contrato hasta</span>
+          <span class="hcs-val" style="color:var(--gold)">31.12.2026</span>
+        </div>
+        <div class="hero-card-stat">
+          <span class="hcs-key">PAMR (media)</span>
+          <span class="hcs-val" style="color:var(--red)">2.10 · BUENO</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-strip">
+    <div class="hero-strip-inner">
+      <div class="strip-item">
+        <span class="strip-label">Fecha nac.</span>
+        <span class="strip-value">29 · MAY · 2003</span>
+      </div>
+      <div class="strip-divider"></div>
+      <div class="strip-item">
+        <span class="strip-label">Origen</span>
+        <span class="strip-value">Medellín · Colombia</span>
+      </div>
+      <div class="strip-divider"></div>
+      <div class="strip-item">
+        <span class="strip-label">Posición</span>
+        <span class="strip-value">Lateral Izquierdo</span>
+      </div>
+      <div class="strip-divider"></div>
+      <div class="strip-item">
+        <span class="strip-label">Agente</span>
+        <span class="strip-value">Goal Management SAS</span>
+      </div>
+      <div class="strip-divider"></div>
+      <div class="strip-item">
+        <span class="strip-label">Fin de contrato</span>
+        <span class="strip-value">31 · DIC · 2026</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     SITUACIÓN CONTRACTUAL
+══════════════════════════════════════════════ -->
+<section class="section">
+  <div class="section-header reveal">
+    <div class="section-tag">01 · Situación Contractual</div>
+    <h2 class="section-title">Perfil <em>contractual</em></h2>
+    <div class="red-rule"></div>
+  </div>
+
+  <div class="contract-banner reveal reveal-delay-1">
+    <div class="cb-item">
+      <span class="cb-label">Club propietario</span>
+      <span class="cb-value highlight">Atlético Nacional</span>
+    </div>
+    <div class="cb-item">
+      <span class="cb-label">Vencimiento contrato</span>
+      <span class="cb-value warn">31 / 12 / 2026</span>
+    </div>
+    <div class="cb-item">
+      <span class="cb-label">Temporada anterior</span>
+      <span class="cb-value">Deportes Tolima (préstamo)</span>
+    </div>
+    <div class="cb-item">
+      <span class="cb-label">Temporada actual</span>
+      <span class="cb-value">Atl. Nacional · Apertura 2026</span>
+    </div>
+  </div>
+
+  <div style="background:var(--s2);border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:var(--radius-sm);padding:22px 28px;" class="reveal reveal-delay-2">
+    <p style="font-size:13px;color:var(--t2);line-height:1.7;font-weight:300;">
+      Con contrato vigente hasta <strong style="color:var(--t1)">diciembre de 2026</strong>,
+      Velásquez se encuentra en el tramo final de su vínculo contractual con Atlético Nacional.
+      Tras una temporada completa cedido en el Deportes Tolima durante 2025, regresó al club propietario
+      de su pase para la temporada 2026 y ya figura en la plantilla del Apertura.
+      La <strong style="color:var(--gold)">próxima ventana de mercado invernal o la apertura 2027</strong>
+      representan una <strong style="color:var(--t1)">oportunidad real de adquisición</strong> para cualquier
+      club interesado, dado que el jugador podría quedar en libertad o en situación de negociación
+      favorable al término de su contrato. Se recomienda contacto con el agente —
+      <strong style="color:var(--t1)">Goal Management SAS</strong> — con suficiente antelación.
+    </p>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     PERFIL TÉCNICO
+══════════════════════════════════════════════ -->
+<section class="section alt">
+  <div class="section-header reveal">
+    <div class="section-tag">02 · Perfil Técnico</div>
+    <h2 class="section-title">Evaluación <em>técnica</em></h2>
+    <div class="red-rule"></div>
+  </div>
+
+  <div class="skills-note reveal reveal-delay-1">
+    ⚠ Escala 0–10 · Estimación scouting basada en observación · Única métrica objetiva verificada: PAMR 2.10 · FotMob rating 2026: 7.18
+  </div>
+
+  <div class="skills-grid">
+
+    <div class="skill-item reveal reveal-delay-1">
+      <div class="skill-header">
+        <span class="skill-name">Proyección Ofensiva</span>
+        <div class="skill-score"><span class="skill-num">7.5</span><span class="skill-max"> /10</span></div>
+      </div>
+      <div class="skill-track"><div class="skill-bar" data-w="75"></div></div>
+      <span class="skill-tag">Perfil "lateral salidor" con decisión en el ataque · Se adentra en zonas avanzadas con claridad de intención</span>
+    </div>
+
+    <div class="skill-item reveal reveal-delay-2">
+      <div class="skill-header">
+        <span class="skill-name">Lectura táctica</span>
+        <div class="skill-score"><span class="skill-num">7.5</span><span class="skill-max"> /10</span></div>
+      </div>
+      <div class="skill-track"><div class="skill-bar" data-w="75"></div></div>
+      <span class="skill-tag">Gran lectura del juego posicional · Se interioriza con criterio y libera la banda al extremo cuando es necesario</span>
+    </div>
+
+    <div class="skill-item reveal reveal-delay-3">
+      <div class="skill-header">
+        <span class="skill-name">Recuperación defensiva</span>
+        <div class="skill-score"><span class="skill-num">7.2</span><span class="skill-max"> /10</span></div>
+      </div>
+      <div class="skill-track"><div class="skill-bar" data-w="72"></div></div>
+      <span class="skill-tag">Eficiencia verificada en recuperación del balón · Retorna bien cuando sube y no queda expuesto en la transición defensa-ataque</span>
+    </div>
+
+    <div class="skill-item reveal reveal-delay-4">
+      <div class="skill-header">
+        <span class="skill-name">Creación de juego</span>
+        <div class="skill-score"><span class="skill-num">6.8</span><span class="skill-max"> /10</span></div>
+      </div>
+      <div class="skill-track"><div class="skill-bar" data-w="68"></div></div>
+      <span class="skill-tag">3 asistencias en 2025 (46 partidos) · Generación de oportunidades desde segunda línea ofensiva</span>
+    </div>
+
+    <div class="skill-item reveal reveal-delay-2">
+      <div class="skill-header">
+        <span class="skill-name">Técnica individual</span>
+        <div class="skill-score"><span class="skill-num">7.0</span><span class="skill-max"> /10</span></div>
+      </div>
+      <div class="skill-track"><div class="skill-bar" data-w="70"></div></div>
+      <span class="skill-tag">Caracterizado como zurdo de buena técnica · Dominio del balón en espacios reducidos y bajo presión</span>
+    </div>
+
+    <div class="skill-item reveal reveal-delay-3">
+      <div class="skill-header">
+        <span class="skill-name">Posicionamiento</span>
+        <div class="skill-score"><span class="skill-num">7.0</span><span class="skill-max"> /10</span></div>
+      </div>
+      <div class="skill-track"><div class="skill-bar" data-w="70"></div></div>
+      <span class="skill-tag">Equilibrio defensivo-ofensivo claro · Sabe cuándo ir y cuándo quedarse · FotMob avg. 7.18 en Apertura 2026</span>
+    </div>
+
+  </div>
+
+  <!-- STATS VERIFICADAS -->
+  <div class="stat-chips-wrap reveal reveal-delay-2">
+    <div class="stat-chips-label">■ Datos objetivos verificados · Temporada 2025 completa + Apertura 2026</div>
+    <div class="stat-chips">
+      <div class="stat-chip">
+        <span class="stat-chip-num">46</span>
+        <span class="stat-chip-label">Partidos 2025</span>
+        <span class="stat-chip-sub">Total temporada</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-chip-num accent">2.896</span>
+        <span class="stat-chip-label">Minutos 2025</span>
+        <span class="stat-chip-sub">Todas las comp.</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-chip-num green">3</span>
+        <span class="stat-chip-label">Asistencias 2025</span>
+        <span class="stat-chip-sub">LigaBetPlay + Copa</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-chip-num gold">1</span>
+        <span class="stat-chip-label">Gol 2025</span>
+        <span class="stat-chip-sub">vs Once Caldas</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-chip-num">568</span>
+        <span class="stat-chip-label">Min. Apertura 2026</span>
+        <span class="stat-chip-sub">Atl. Nacional</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     PERFIL FÍSICO
+══════════════════════════════════════════════ -->
+<section class="section">
+  <div class="section-header reveal">
+    <div class="section-tag">03 · Perfil Físico</div>
+    <h2 class="section-title">Condición <em>atlética</em></h2>
+    <div class="red-rule"></div>
+  </div>
+
+  <div class="phys-grid">
+
+    <div class="phys-card reveal reveal-delay-1">
+      <span class="phys-icon">📏</span>
+      <span class="phys-label">Altura</span>
+      <div class="phys-value">1,74</div>
+      <div class="phys-sub">metros · Estatura funcional para el perfil de lateral moderno</div>
+    </div>
+
+    <div class="phys-card reveal reveal-delay-2">
+      <span class="phys-icon">🦶</span>
+      <span class="phys-label">Pie Dominante</span>
+      <div class="phys-value">Izquierdo</div>
+      <div class="phys-sub">Zurdo natural · Lateral izquierdo de pie hábil en su banda</div>
+    </div>
+
+    <div class="phys-card reveal reveal-delay-3">
+      <span class="phys-icon">⚡</span>
+      <span class="phys-label">Perfil Atlético</span>
+      <div class="phys-value">Dinámico</div>
+      <div class="phys-sub">Complexión de 70 kg · Rápido en la proyección y ágil en el retorno</div>
+    </div>
+
+    <div class="phys-card reveal reveal-delay-4">
+      <span class="phys-icon">🔋</span>
+      <span class="phys-label">Disponibilidad</span>
+      <div class="phys-value">Alta</div>
+      <div class="phys-sub">46 partidos en 2025 sin interrupciones por lesión registradas</div>
+    </div>
+
+    <div class="phys-card reveal reveal-delay-5">
+      <span class="phys-icon">🎂</span>
+      <span class="phys-label">Edad</span>
+      <div class="phys-value">23</div>
+      <div class="phys-sub">Años · Plena maduración del perfil defensivo · Pico físico en construcción</div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     ANÁLISIS TÁCTICO
+══════════════════════════════════════════════ -->
+<section class="section alt">
+  <div class="section-header reveal">
+    <div class="section-tag">04 · Análisis Táctico</div>
+    <h2 class="section-title">Perfil <em>táctico</em></h2>
+    <div class="red-rule"></div>
+  </div>
+
+  <div class="tactic-grid">
+
+    <div class="tactic-items">
+
+      <div class="tactic-block reveal reveal-delay-1">
+        <div class="tactic-block-title">■ Tipo de jugador</div>
+        <div class="tactic-block-text">
+          <strong>Lateral izquierdo de perfil ofensivo con solidez defensiva.</strong>
+          No es un carrilero puro ni un lateral únicamente defensivo:
+          su valor está en el <strong>equilibrio entre ambas fases</strong>.
+          Se proyecta hacia la zona avanzada con intención real,
+          pero mantiene el orden posicional y no compromete la línea
+          cuando el equipo pierde el balón.
+        </div>
+      </div>
+
+      <div class="tactic-block reveal reveal-delay-2">
+        <div class="tactic-block-title">■ Movimiento sin balón</div>
+        <div class="tactic-block-text">
+          Una de sus señas de identidad más valoradas: <strong>se interioriza
+          conscientemente para dejar toda la banda libre al extremo de su zona</strong>.
+          Esta inteligencia táctica genera amplitud al equipo sin necesidad de comunicación
+          verbal, lo que facilita la integración en cualquier sistema ofensivo con extremos anchos.
+        </div>
+      </div>
+
+      <div class="tactic-block reveal reveal-delay-3">
+        <div class="tactic-block-title">■ Comportamiento en transición</div>
+        <div class="tactic-block-text">
+          Punto diferencial respecto a otros laterales ofensivos de su nivel:
+          <strong>retorna con disciplina cuando el equipo pierde la posesión</strong> y no queda
+          descolocado en la transición defensa-ataque. Este factor, sumado a su eficiencia
+          en la recuperación del balón, le permite proyectarse con libertad sin generar
+          desequilibrios defensivos notorios.
+        </div>
+      </div>
+
+      <div class="tactic-block reveal reveal-delay-4">
+        <div class="tactic-block-title">■ Rol en sistemas</div>
+        <div class="tactic-block-text">
+          En <strong>4-3-3</strong>: lateral izquierdo que se interioriza al half-space
+          y deja la banda al EI, generando superioridad numérica en el centro.
+          En <strong>4-2-3-1</strong>: lateral de banda zurda que puede asociarse con el
+          mediapunta lateral y generar líneas de pase cortas. Compatible también con un
+          <strong>5-3-2</strong> como carrilero izquierdo si el sistema lo requiere.
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FORMATION DIAGRAM — LI destacado -->
+    <div class="formation-wrap reveal reveal-delay-2">
+      <div class="formation-label">Posicionamiento · 4-3-3</div>
+
+      <div class="field">
+        <svg class="field-lines" width="100%" height="100%" viewBox="0 0 360 300">
+          <circle cx="180" cy="150" r="40" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <line x1="20" y1="150" x2="340" y2="150" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <circle cx="180" cy="150" r="3" fill="rgba(255,255,255,0.08)"/>
+          <rect x="110" y="20"  width="140" height="70" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1" rx="2"/>
+          <rect x="148" y="20"  width="64"  height="28" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1" rx="2"/>
+          <rect x="110" y="210" width="140" height="70" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1" rx="2"/>
+          <rect x="148" y="252" width="64"  height="28" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1" rx="2"/>
+        </svg>
+
+        <!-- 4-3-3: el equipo ataca hacia arriba en el diagrama -->
+        <!-- GK -->
+        <div class="pdot" style="left:50%;top:92%">GK</div>
+        <!-- Defensores: LD (izq pantalla), DC x2, LI (der pantalla) STAR -->
+        <div class="pdot star" style="left:15%;top:75%">★33</div>
+        <div class="pdot" style="left:37%;top:75%">DC</div>
+        <div class="pdot" style="left:63%;top:75%">DC</div>
+        <div class="pdot" style="left:85%;top:75%">LD</div>
+        <!-- Centrocampistas -->
+        <div class="pdot" style="left:27%;top:55%">MC</div>
+        <div class="pdot" style="left:50%;top:50%">MC</div>
+        <div class="pdot" style="left:73%;top:55%">MC</div>
+        <!-- Delanteros -->
+        <div class="pdot" style="left:18%;top:26%">EI</div>
+        <div class="pdot" style="left:50%;top:20%">DC</div>
+        <div class="pdot" style="left:82%;top:26%">ED</div>
+      </div>
+
+      <div class="formation-systems">
+        <span class="sys-badge active">4-3-3</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     FORTALEZAS Y DEBILIDADES
+══════════════════════════════════════════════ -->
+<section class="section">
+  <div class="section-header reveal">
+    <div class="section-tag">05 · FODA del Jugador</div>
+    <h2 class="section-title">Fortalezas & <em>Debilidades</em></h2>
+    <div class="red-rule"></div>
+  </div>
+
+  <div class="swot-grid">
+
+    <div class="swot-card fort reveal reveal-delay-1">
+      <div class="swot-header">
+        <div class="swot-icon">✅</div>
+        <div class="swot-title">Fortalezas</div>
+      </div>
+      <div class="swot-list">
+
+        <div class="swot-item">
+          <div class="swot-bullet fort"></div>
+          <div class="swot-content">
+            <div class="swot-item-title">Equilibrio ofensivo-defensivo contrastado</div>
+            <div class="swot-item-text">Suma 3 asistencias en 2025 con disponibilidad total. Lateral que ataca sin comprometer su posición defensiva, un perfil escaso a nivel colombiano.</div>
+          </div>
+        </div>
+
+        <div class="swot-item">
+          <div class="swot-bullet fort"></div>
+          <div class="swot-content">
+            <div class="swot-item-title">Inteligencia posicional verificada</div>
+            <div class="swot-item-text">Se interioriza con criterio dejando la banda al extremo y vuelve con orden. Este comportamiento táctico es habitual en laterales de primera línea europea y poco común entre laterales jóvenes de la región.</div>
+          </div>
+        </div>
+
+        <div class="swot-item">
+          <div class="swot-bullet fort"></div>
+          <div class="swot-content">
+            <div class="swot-item-title">Internacional absoluto con Colombia A</div>
+            <div class="swot-item-text">Convocado por el seleccionador de Colombia y con participación en la Sub-23. Una credencial objetiva que avala su nivel competitivo y su valoración dentro del fútbol colombiano.</div>
+          </div>
+        </div>
+
+        <div class="swot-item">
+          <div class="swot-bullet fort"></div>
+          <div class="swot-content">
+            <div class="swot-item-title">Alta disponibilidad y sin lesiones registradas</div>
+            <div class="swot-item-text">46 partidos y casi 2.900 minutos en 2025. Un jugador que no genera ausencias es un activo de primer orden para cualquier cuerpo técnico que planifique en dos frentes competitivos.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="swot-card deb reveal reveal-delay-2">
+      <div class="swot-header">
+        <div class="swot-icon">⚠️</div>
+        <div class="swot-title">Debilidades</div>
+      </div>
+      <div class="swot-list">
+
+        <div class="swot-item">
+          <div class="swot-bullet deb"></div>
+          <div class="swot-content">
+            <div class="swot-item-title">Escasa aportación goleadora directa</div>
+            <div class="swot-item-text">1 gol en 46 partidos (2025) y 0 en el Apertura 2026. Para un lateral ofensivo, aportar más en llegadas al área es un margen de mejora real que los equipos top exigen a esta posición.</div>
+          </div>
+        </div>
+
+        <div class="swot-item">
+          <div class="swot-bullet deb"></div>
+          <div class="swot-content">
+            <div class="swot-item-title">Contrato en tramo final · incertidumbre de continuidad</div>
+            <div class="swot-item-text">Su contrato vence en diciembre de 2026, lo que puede generar distracción o falta de compromiso a medida que avance la temporada si no se resuelve su futuro. A considerar en la negociación.</div>
+          </div>
+        </div>
+
+        <div class="swot-item">
+          <div class="swot-bullet deb"></div>
+          <div class="swot-content">
+            <div class="swot-item-title">Aún en construcción de experiencia internacional</div>
+            <div class="swot-item-text">Ha participado en Copa Libertadores y Copa BetPlay, pero con minutos limitados en competición continental. Su adaptación a exigencias de ritmo más alto es un factor a evaluar.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     PAMR
+══════════════════════════════════════════════ -->
+<section class="section alt">
+  <div class="section-header reveal">
+    <div class="section-tag">06 · Valoración Objetiva</div>
+    <h2 class="section-title">PAMR <em>Rating</em></h2>
+    <div class="red-rule"></div>
+  </div>
+
+  <div class="pamr-grid">
+
+    <div class="pamr-gauge-wrap reveal">
+      <div class="pamr-svg-wrap">
+        <svg width="220" height="220" viewBox="0 0 220 220">
+          <circle cx="110" cy="110" r="90" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="10"/>
+          <circle cx="110" cy="110" r="90" fill="none" stroke="#22c55e" stroke-width="10"
+            stroke-linecap="round" class="pamr-arc"
+            stroke-dasharray="565.49" stroke-dashoffset="565.49"/>
+        </svg>
+        <div class="pamr-overlay">
+          <span class="pamr-score">2.10</span>
+          <span class="pamr-score-max">/ 4.00</span>
+          <span class="pamr-category">BUENO</span>
+        </div>
+      </div>
+      <p class="pamr-desc">Media de múltiples partidos evaluados · Player Adjusted Match Rating</p>
+    </div>
+
+    <div class="pamr-scale reveal reveal-delay-2">
+      <div class="pamr-scale-title">■ Escala de valoración PAMR</div>
+
+      <div class="scale-row">
+        <div class="scale-pip" style="background:#ff4444"></div>
+        <span class="scale-range-text" style="color:var(--t3)">1.0 – 1.3</span>
+        <span class="scale-name" style="color:var(--t3)">MALO</span>
+      </div>
+
+      <div class="scale-row">
+        <div class="scale-pip" style="background:#ff8833"></div>
+        <span class="scale-range-text" style="color:var(--t3)">1.4 – 1.9</span>
+        <span class="scale-name" style="color:var(--t3)">DISCRETO</span>
+      </div>
+
+      <div class="scale-row active">
+        <div class="scale-pip" style="background:#22c55e"></div>
+        <span class="scale-range-text" style="color:var(--green)">2.0 – 2.6</span>
+        <span class="scale-name">BUENO</span>
+        <span class="scale-indicator">← 2.10</span>
+      </div>
+
+      <div class="scale-row">
+        <div class="scale-pip" style="background:#3b82f6"></div>
+        <span class="scale-range-text" style="color:var(--t3)">2.7 – 3.3</span>
+        <span class="scale-name" style="color:var(--t3)">MUY BUENO</span>
+      </div>
+
+      <div class="scale-row">
+        <div class="scale-pip" style="background:var(--gold)"></div>
+        <span class="scale-range-text" style="color:var(--t3)">3.4 – 4.0</span>
+        <span class="scale-name" style="color:var(--t3)">TOP</span>
+      </div>
+
+      <div style="margin-top:24px;padding:18px 20px;background:var(--s3);border-radius:var(--radius-sm);border-left:3px solid #22c55e;">
+        <p style="font-size:13px;color:var(--t2);line-height:1.6;font-weight:300;">
+          Un PAMR de <strong style="color:var(--t1)">2.10</strong> lo sitúa en el tramo
+          inicial del rango <strong style="color:#22c55e">BUENO (2.0–2.6)</strong>.
+          Para un lateral izquierdo —posición cuya valoración media tiende a ser más conservadora
+          que la de jugadores ofensivos— este dato indica <strong style="color:var(--t1)">solidez
+          y consistencia</strong>. El PAMR complementa su rating FotMob de <strong style="color:var(--t1)">7.18
+          en el Apertura 2026</strong>, que lo sitúa entre los laterales mejor valorados de la liga en lo que va de temporada.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     POTENCIAL DE MERCADO
+══════════════════════════════════════════════ -->
+<section class="section">
+  <div class="section-header reveal">
+    <div class="section-tag">07 · Mercado</div>
+    <h2 class="section-title">Potencial de <em>mercado</em></h2>
+    <div class="red-rule"></div>
+  </div>
+
+  <div class="market-grid">
+
+    <div class="market-main reveal reveal-delay-1">
+      <div class="market-val-card">
+        <div class="mv-label">Valor de mercado actual</div>
+        <div class="mv-value">0,90 M€</div>
+        <div class="mv-source">Transfermarkt · 2026</div>
+      </div>
+
+      <div class="mv-arrow">↓</div>
+
+      <div class="mv-proj">
+        <div class="mv-proj-label">Proyección 18 – 30 meses</div>
+        <div class="mv-proj-value">2,0 – 3,5 M€</div>
+        <div class="mv-proj-note">Condicionado a regularidad, continuidad en selección y evolución goleadora</div>
+      </div>
+    </div>
+
+    <div class="market-info reveal reveal-delay-2">
+
+      <div class="minfo-card">
+        <div class="minfo-label">■ Ventana de oportunidad contractual</div>
+        <div class="minfo-text">
+          Con contrato hasta <strong>diciembre de 2026</strong>, el margen de negociación
+          para adquirir al jugador en condiciones favorables es <strong>estrecho pero real</strong>.
+          A partir del segundo semestre de 2026, la situación puede derivar en una cesión,
+          renovación o liberación. Para un club colombiano interesado, la ventana
+          <strong>julio–diciembre 2026</strong> es la más estratégica.
+        </div>
+      </div>
+
+      <div class="minfo-card">
+        <div class="minfo-label">■ Perfil de demanda en el mercado</div>
+        <div class="minfo-text">
+          El lateral izquierdo <strong>zurdo, ofensivo y con lectura táctica</strong>
+          es uno de los perfiles más cotizados en el fútbol colombiano y sudamericano.
+          La combinación de internacionalidad con Colombia A, edad (23) y regularidad
+          (46 partidos en 2025) lo convierte en un activo con
+          <strong>alta demanda potencial</strong> dentro del propio mercado local.
+        </div>
+      </div>
+
+      <div class="minfo-card">
+        <div class="minfo-label">■ Factor selección nacional</div>
+        <div class="minfo-text">
+          Su condición de <strong>internacional absoluto con Colombia A</strong> —y su
+          participación en la Sub-23— eleva su perfil de mercado por encima de la media
+          de laterales izquierdos de la Primera A. Un eventual regreso a la convocatoria
+          absoluta o un buen desempeño en Copa Sudamericana 2026 impactaría directamente
+          en su valoración.
+        </div>
+      </div>
+
+      <div class="minfo-card">
+        <div class="minfo-label">■ Agente y contacto</div>
+        <div class="minfo-text">
+          Representado por <strong>Goal Management SAS</strong>. Se recomienda
+          contacto anticipado con la agencia para conocer la postura de Atlético Nacional
+          respecto a la renovación o cesión del jugador en el mercado de invierno 2026.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     CONCLUSIÓN DE SCOUTING
+══════════════════════════════════════════════ -->
+<section class="section alt">
+  <div class="section-header reveal">
+    <div class="section-tag">08 · Veredicto Final</div>
+    <h2 class="section-title">Conclusión de <em>Scouting</em></h2>
+    <div class="red-rule"></div>
+  </div>
+
+  <div class="conclusion-card reveal">
+    <div class="conclusion-body">
+
+      <div class="conclusion-text">
+        <p>
+          <strong>Samuel Velásquez Uribe</strong> es un lateral izquierdo colombiano de 23 años,
+          zurdo natural, con formación en Medellín y experiencia acumulada tanto en la Liga BetPlay
+          como en competición internacional. Su perfil responde al <strong>arquetipo del lateral moderno
+          bidireccional</strong>: capaz de proyectarse con convicción en la fase ofensiva y de retornar
+          con orden y eficiencia cuando el equipo pierde la posesión.
+        </p>
+        <p>
+          Los datos de la temporada 2025 son el respaldo objetivo más sólido del informe:
+          <strong>46 partidos, casi 2.900 minutos, 3 asistencias y 1 gol</strong> en todas las competiciones,
+          con una disponibilidad física total y sin interrupciones. Estos números, combinados con
+          un <strong>rating FotMob de 7.18</strong> en el Apertura 2026 —que lo sitúa entre los laterales
+          mejor valorados de la Primera A en lo que va de temporada— y un
+          <strong>PAMR de 2.10</strong> (rango BUENO), configuran el perfil de un jugador sólido,
+          consistente y en pleno crecimiento.
+        </p>
+        <p>
+          Su <strong>condición de internacional absoluto con Colombia A</strong> es una credencial
+          objetiva de primer orden: no es un jugador de futuro especulativo, sino un lateral que
+          ya ha sido evaluado y seleccionado a nivel nacional. Esto lo distingue claramente
+          de otros laterales de perfil similar en el mercado colombiano.
+        </p>
+        <p>
+          La variable estratégica más relevante para cualquier club interesado es su
+          <strong>contrato, que expira en diciembre de 2026</strong>. Esta circunstancia abre
+          una ventana de negociación favorable en el segundo semestre del año, antes de que
+          la situación pueda resolverse por otra vía. Para un club colombiano que necesite
+          reforzar la banda zurda con un perfil de nivel contrastado y edad óptima,
+          la relación precio-rendimiento de Velásquez es <strong>difícilmente replicable
+          en el mercado nacional</strong>.
+        </p>
+      </div>
+
+      <div class="reco-row">
+        <div class="reco-badge reco-primary">
+          🔴 Fichar — Prioridad Media-Alta
+        </div>
+        <div class="reco-badge reco-secondary">
+          ★ Negociar · 2º semestre 2026
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-left">
+    <a href="https://www.linkedin.com/in/danielfootballdata"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="footer-linkedin">
+      <img src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn"
+           style="width:18px;height:18px;filter:invert(1);opacity:0.5;">
+    </a>
+    <div class="footer-brand">Dani<span>Moredata</span> Analytics</div>
+  </div>
+  <div class="footer-meta">Informe generado · 2026 · Uso interno — Dirección Deportiva</div>
+  <div class="footer-conf">🔒 Confidencial</div>
+</footer>
+
+
+<!-- ══════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════ -->
+<script>
+  /* ── Scroll reveal ── */
+  const ro = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+  /* ── Skill bars ── */
+  const barObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const w = e.target.getAttribute('data-w');
+        setTimeout(() => { e.target.style.width = w + '%'; }, 120);
+        barObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.skill-bar').forEach(b => barObs.observe(b));
+
+  /* ── PAMR arc — 2.10 / 4.00 ── */
+  const arc = document.querySelector('.pamr-arc');
+  if (arc) {
+    const circ  = 2 * Math.PI * 90;
+    const pamr  = 2.10;
+    const target = circ * (1 - pamr / 4.0);
+    arc.style.strokeDasharray  = circ;
+    arc.style.strokeDashoffset = circ;
+
+    new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          setTimeout(() => {
+            arc.style.transition    = 'stroke-dashoffset 2.2s cubic-bezier(0.16, 1, 0.3, 1)';
+            arc.style.strokeDashoffset = target;
+          }, 200);
+        }
+      });
+    }, { threshold: 0.3 }).observe(arc);
+  }
+
+  /* ── Phys stagger ── */
+  document.querySelectorAll('.phys-card').forEach((c, i) => { c.style.transitionDelay = (i * 0.08) + 's'; });
+
+  /* ── Hero parallax ── */
+  window.addEventListener('scroll', () => {
+    const bg = document.querySelector('.hero-bg');
+    if (bg) bg.style.transform = `translateY(${window.scrollY * 0.25}px)`;
+  }, { passive: true });
+
+  /* ── Dot hover ── */
+  document.querySelectorAll('.pdot').forEach(d => {
+    d.addEventListener('mouseenter', () => { d.style.transform = 'translate(-50%,-50%) scale(1.3)'; });
+    d.addEventListener('mouseleave', () => { d.style.transform = 'translate(-50%,-50%) scale(1)'; });
+  });
+
+  /* ── Formation badge switch ── */
+  document.querySelectorAll('.sys-badge').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.sys-badge').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
