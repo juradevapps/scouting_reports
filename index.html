@@ -3,256 +3,750 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>DaniMoredata Analytics | Scouting Reports</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <style>
-:root{
-    --bg:#050816;
-    --card:#0d1326;
-    --line:#1c2748;
-    --text:#f3f5f7;
-    --muted:#9ea7b8;
-    --accent:#ff2a2a;
+:root {
+  --bg: #07090f;
+  --surface: #0c0f1a;
+  --surface2: #111526;
+  --border: rgba(255,255,255,0.07);
+  --border-hover: rgba(220, 38, 38, 0.5);
+  --text: #eef0f4;
+  --muted: #6b7280;
+  --accent: #dc2626;
+  --accent2: #ef4444;
+  --accent-glow: rgba(220, 38, 38, 0.15);
+  --gold: #c9a84c;
+  --gold-dim: rgba(201,168,76,0.12);
 }
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
 }
 
-body{
-    font-family:Inter,Segoe UI,Arial,sans-serif;
-    background:var(--bg);
-    color:var(--text);
+/* ── NOISE TEXTURE OVERLAY ─────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
 }
 
-header{
-    padding:70px 24px 50px;
-    text-align:center;
-    border-bottom:1px solid var(--line);
+/* ── HERO HEADER ───────────────────────────────────────── */
+header {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
 }
 
-.logo{
-    font-size:42px;
-    font-weight:900;
-    letter-spacing:1px;
+.header-inner {
+  position: relative;
+  z-index: 2;
+  padding: 80px 60px 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
 }
 
-.logo span{
-    color:var(--accent);
+/* Big diagonal accent */
+header::after {
+  content: '';
+  position: absolute;
+  top: -40%;
+  right: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(ellipse at center, rgba(220,38,38,0.08) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 1;
 }
 
-.subtitle{
-    margin-top:12px;
-    color:var(--muted);
-    font-size:15px;
+.eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 18px;
+  opacity: 0;
+  animation: fadeUp 0.6s ease 0.1s forwards;
 }
 
-.container{
-    max-width:1200px;
-    margin:auto;
-    padding:50px 24px;
+.logo-wrap {
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.2s forwards;
 }
 
-.section-title{
-    font-size:24px;
-    margin-bottom:30px;
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(52px, 8vw, 96px);
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  color: var(--text);
 }
 
-.grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
-    gap:24px;
+.logo em {
+  color: var(--accent);
+  font-style: normal;
 }
 
-.card{
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:18px;
-    overflow:hidden;
-    transition:.25s;
+.logo-sub {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(18px, 3vw, 32px);
+  letter-spacing: 0.25em;
+  color: var(--muted);
+  margin-top: 4px;
 }
 
-.card:hover{
-    transform:translateY(-5px);
-    border-color:var(--accent);
+.header-rule {
+  width: 60px;
+  height: 2px;
+  background: var(--accent);
+  margin: 32px 0 24px;
+  opacity: 0;
+  animation: expandRule 0.6s ease 0.4s forwards;
 }
 
-.card-content{
-    padding:24px;
+.header-desc {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  max-width: 420px;
+  line-height: 1.7;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.5s forwards;
 }
 
-.player{
-    font-size:24px;
-    font-weight:800;
-    margin-bottom:8px;
+.header-stats {
+  display: flex;
+  gap: 48px;
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.6s forwards;
 }
 
-.meta{
-    color:var(--muted);
-    font-size:14px;
-    margin-bottom:20px;
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
-.btn{
-    display:inline-block;
-    text-decoration:none;
-    color:white;
-    background:var(--accent);
-    padding:12px 18px;
-    border-radius:10px;
-    font-weight:700;
+.stat-val {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px;
+  color: var(--text);
+  line-height: 1;
 }
 
-footer{
-    margin-top:60px;
-    padding:30px;
-    text-align:center;
-    color:var(--muted);
-    border-top:1px solid var(--line);
+.stat-val span {
+  color: var(--accent);
+}
+
+.stat-lbl {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-family: 'DM Mono', monospace;
+}
+
+/* ── SECTION ───────────────────────────────────────────── */
+.section {
+  position: relative;
+  z-index: 1;
+  padding: 60px 60px 100px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+.section-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-glow);
+  border: 1px solid rgba(220,38,38,0.25);
+  padding: 5px 12px;
+  border-radius: 3px;
+}
+
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+
+.section-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── GRID ──────────────────────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2px;
+  border: 1px solid var(--border);
+}
+
+/* ── PLAYER CARD ───────────────────────────────────────── */
+.card {
+  position: relative;
+  background: var(--surface);
+  overflow: hidden;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--accent-glow) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 0;
+}
+
+.card:hover::before { opacity: 1; }
+.card:hover { background: var(--surface2); }
+
+.card-body {
+  position: relative;
+  z-index: 1;
+  padding: 36px 32px 32px;
+}
+
+/* Top row: number + badge */
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.card-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 64px;
+  line-height: 1;
+  color: rgba(255,255,255,0.04);
+  letter-spacing: 0.02em;
+  user-select: none;
+  transition: color 0.3s ease;
+}
+
+.card:hover .card-number {
+  color: rgba(220,38,38,0.12);
+}
+
+.card-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: var(--gold-dim);
+  border: 1px solid rgba(201,168,76,0.2);
+  padding: 5px 10px;
+  border-radius: 2px;
+}
+
+/* Player name */
+.card-player {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 38px;
+  line-height: 0.95;
+  letter-spacing: 0.03em;
+  color: var(--text);
+  margin-bottom: 12px;
+  transition: color 0.25s;
+}
+
+.card:hover .card-player { color: #fff; }
+
+/* Meta row */
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 32px;
+}
+
+.meta-pill {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: 2px;
+  transition: border-color 0.25s, color 0.25s;
+}
+
+.card:hover .meta-pill {
+  border-color: rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.55);
+}
+
+/* Fake spark bars */
+.spark-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.spark-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.spark-lbl {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  width: 70px;
+  flex-shrink: 0;
+}
+
+.spark-track {
+  flex: 1;
+  height: 2px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 99px;
+  overflow: hidden;
+  position: relative;
+}
+
+.spark-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 99px;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover .spark-fill { transform: scaleX(1); }
+
+.spark-val {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  width: 28px;
+  text-align: right;
+}
+
+/* CTA bottom */
+.card-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.cta-text {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.card:hover .cta-text {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.cta-arrow {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.25s, background 0.25s, transform 0.25s;
+  flex-shrink: 0;
+}
+
+.card:hover .cta-arrow {
+  border-color: var(--accent);
+  background: var(--accent);
+  transform: translateX(3px);
+}
+
+.cta-arrow svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.25s;
+}
+
+.card:hover .cta-arrow svg { stroke: #fff; }
+
+/* Left accent bar on hover */
+.card-accent-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover .card-accent-bar { transform: scaleY(1); }
+
+/* ── BOTTOM BAR ─────────────────────────────────────────── */
+.bottom-bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 60px;
+  border-top: 1px solid var(--border);
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.bottom-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.bottom-logo em { color: var(--accent); font-style: normal; }
+
+.bottom-copy {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(107,114,128,0.6);
+}
+
+.bottom-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: var(--gold-dim);
+  border: 1px solid rgba(201,168,76,0.15);
+  padding: 5px 12px;
+  border-radius: 2px;
+}
+
+/* ── ANIMATIONS ─────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes expandRule {
+  from { opacity: 0; width: 0; }
+  to   { opacity: 1; width: 60px; }
+}
+
+.card {
+  opacity: 0;
+  animation: cardIn 0.6s ease forwards;
+}
+
+.card:nth-child(1) { animation-delay: 0.7s; }
+.card:nth-child(2) { animation-delay: 0.85s; }
+.card:nth-child(3) { animation-delay: 1.0s; }
+.card:nth-child(4) { animation-delay: 1.15s; }
+.card:nth-child(5) { animation-delay: 1.3s; }
+.card:nth-child(6) { animation-delay: 1.45s; }
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── RESPONSIVE ─────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .header-inner { padding: 48px 24px 40px; }
+  .section { padding: 40px 24px 60px; }
+  .bottom-bar { padding: 24px; }
+  .header-stats { gap: 28px; flex-wrap: wrap; }
+  .grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
 
 <body>
 
+<!-- ── HEADER ──────────────────────────────────────────── -->
 <header>
-    <div class="logo">
-        DANI<span>MOREDATA</span> ANALYTICS
+  <div class="header-inner">
+
+    <div class="eyebrow">Temporada 2025/2026 · Informe de Scouting</div>
+
+    <div class="logo-wrap">
+      <div class="logo">DANI<em>MORE</em><br>DATA</div>
+      <div class="logo-sub">Analytics · Intelligence · Scouting</div>
     </div>
 
-    <div class="subtitle">
-        Professional Football Scouting Reports
+    <div class="header-rule"></div>
+
+    <p class="header-desc">
+      Informes técnicos de élite, con análisis de rendimiento basado en datos, modelos tácticos y evaluación integral del jugador.
+    </p>
+
+    <div class="header-stats">
+      <div class="stat-item">
+        <div class="stat-val">6<span>+</span></div>
+        <div class="stat-lbl">Informes activos</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val"><span>COL</span></div>
+        <div class="stat-lbl">Mercado objetivo</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">25/26</div>
+        <div class="stat-lbl">Temporada</div>
+      </div>
     </div>
+
+  </div>
 </header>
 
-<div class="container">
+<!-- ── REPORTS GRID ─────────────────────────────────────── -->
+<div class="section">
 
-    <h2 class="section-title">Player Reports</h2>
+  <div class="section-header">
+    <span class="section-tag">Informes</span>
+    <span class="section-title">Player Reports</span>
+    <div class="section-line"></div>
+  </div>
 
-    <div class="grid">
+  <div class="grid">
 
-        <div class="card">
-            <div class="card-content">
-
-                <div class="player">
-                    Luis Díaz
-                </div>
-
-                <div class="meta">
-                    Extremo · Colombia · 2026 Report
-                </div>
-
-                <a class="btn"
-                   href="001_scouting_luis_diaz_202605.html">
-                    Open Report
-                </a>
-            </div>
+    <!-- ── CARD 1: Luis Díaz ──────────────────────────── -->
+    <a class="card" href="001_scouting_luis_diaz_202605.html">
+      <div class="card-accent-bar"></div>
+      <div class="card-body">
+        <div class="card-top">
+          <div class="card-number">01</div>
+          <div class="card-badge">Bajo Radar</div>
         </div>
-		
-		<div class="card">
-            <div class="card-content">
-
-                <div class="player">
-                    Jesús Muñoz
-                </div>
-
-                <div class="meta">
-                    Extremo · Colombia · 2026 Report
-                </div>
-
-               <a class="btn"
-                   href="002_scouting_jesus_munoz_202605.html">
-                    Open Report
-                </a>
-            </div>
+        <div class="card-player">Luis Díaz</div>
+        <div class="card-meta">
+          <span class="meta-pill">Extremo</span>
+          <span class="meta-pill">Colombia</span>
+          <span class="meta-pill">2026</span>
         </div>
-		
-		
-		<div class="card">
-            <div class="card-content">
-
-                <div class="player">
-                    Jhon Largacha
-                </div>
-
-                <div class="meta">
-                    Extremo · Colombia · 2026 Report
-                </div>
-
-               <a class="btn"
-                   href="003_scouting_jhon_largacha_202605.html">
-                    Open Report
-                </a>
-            </div>
+        <div class="card-cta">
+          <span class="cta-text">Abrir informe</span>
+          <div class="cta-arrow">
+            <svg viewBox="0 0 16 16"><path d="M3 8h10M8 3l5 5-5 5"/></svg>
+          </div>
         </div>
-		
-		<div class="card">
-            <div class="card-content">
+      </div>
+    </a>
 
-                <div class="player">
-                    Johan Caballero
-                </div>
-
-                <div class="meta">
-                    Extremo · Colombia · 2026 Report
-                </div>
-
-               <a class="btn"
-                   href="004_scouting_johan_caballero_202605.html">
-                    Open Report
-                </a>
-            </div>
+    <!-- ── CARD 2: Jesús Muñoz ─────────────────────────── -->
+    <a class="card" href="002_scouting_jesus_munoz_202605.html">
+      <div class="card-accent-bar"></div>
+      <div class="card-body">
+        <div class="card-top">
+          <div class="card-number">02</div>
+          <div class="card-badge">Talento Emergente</div>
         </div>
-		
-		
-		<div class="card">
-            <div class="card-content">
-
-                <div class="player">
-                    Samuel Velasquez
-                </div>
-
-                <div class="meta">
-                    Lateral · Colombia · 2026 Report
-                </div>
-
-               <a class="btn"
-                   href="005_scouting_samuel_velasquez_202605.html">
-                    Open Report
-                </a>
-            </div>
+        <div class="card-player">Jesús Muñoz</div>
+        <div class="card-meta">
+          <span class="meta-pill">Extremo</span>
+          <span class="meta-pill">Colombia</span>
+          <span class="meta-pill">2026</span>
         </div>
-		
-		
-		<div class="card">
-            <div class="card-content">
-
-                <div class="player">
-                    Andrés Salazar Caballero
-                </div>
-
-                <div class="meta">
-                    Lateral · Colombia · 2026 Report
-                </div>
-
-               <a class="btn"
-                   href="006_scouting_andres_salazar_202605.html">
-                    Open Report
-                </a>
-            </div>
+      
+        <div class="card-cta">
+          <span class="cta-text">Abrir informe</span>
+          <div class="cta-arrow">
+            <svg viewBox="0 0 16 16"><path d="M3 8h10M8 3l5 5-5 5"/></svg>
+          </div>
         </div>
-		
+      </div>
+    </a>
 
-    </div>
+    <!-- ── CARD 3: Jhon Largacha ──────────────────────── -->
+    <a class="card" href="003_scouting_jhon_largacha_202605.html">
+      <div class="card-accent-bar"></div>
+      <div class="card-body">
+        <div class="card-top">
+          <div class="card-number">03</div>
+          <div class="card-badge">Bajo Radar</div>
+        </div>
+        <div class="card-player">Jhon Largacha</div>
+        <div class="card-meta">
+          <span class="meta-pill">Extremo</span>
+          <span class="meta-pill">Colombia</span>
+          <span class="meta-pill">2026</span>
+        </div>
 
+        <div class="card-cta">
+          <span class="cta-text">Abrir informe</span>
+          <div class="cta-arrow">
+            <svg viewBox="0 0 16 16"><path d="M3 8h10M8 3l5 5-5 5"/></svg>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <!-- ── CARD 4: Johan Caballero ────────────────────── -->
+    <a class="card" href="004_scouting_johan_caballero_202605.html">
+      <div class="card-accent-bar"></div>
+      <div class="card-body">
+        <div class="card-top">
+          <div class="card-number">04</div>
+          <div class="card-badge">Alta Proyección</div>
+        </div>
+        <div class="card-player">Johan Caballero</div>
+        <div class="card-meta">
+          <span class="meta-pill">Extremo</span>
+          <span class="meta-pill">Colombia</span>
+          <span class="meta-pill">2026</span>
+        </div>
+        <div class="card-cta">
+          <span class="cta-text">Abrir informe</span>
+          <div class="cta-arrow">
+            <svg viewBox="0 0 16 16"><path d="M3 8h10M8 3l5 5-5 5"/></svg>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <!-- ── CARD 5: Samuel Velasquez ────────────────────── -->
+    <a class="card" href="005_scouting_samuel_velasquez_202605.html">
+      <div class="card-accent-bar"></div>
+      <div class="card-body">
+        <div class="card-top">
+          <div class="card-number">05</div>
+          <div class="card-badge">Alta Proyección</div>
+        </div>
+        <div class="card-player">Samuel Velasquez</div>
+        <div class="card-meta">
+          <span class="meta-pill">Lateral</span>
+          <span class="meta-pill">Colombia</span>
+          <span class="meta-pill">2026</span>
+        </div>
+        <div class="card-cta">
+          <span class="cta-text">Abrir informe</span>
+          <div class="cta-arrow">
+            <svg viewBox="0 0 16 16"><path d="M3 8h10M8 3l5 5-5 5"/></svg>
+          </div>
+        </div>
+      </div>
+    </a>
+	
+	
+	<!-- ── CARD 6: Andres Salazar ────────────────────── -->
+    <a class="card" href="006_scouting_andres_salazar_202605.html">
+      <div class="card-accent-bar"></div>
+      <div class="card-body">
+        <div class="card-top">
+          <div class="card-number">06</div>
+          <div class="card-badge">Bajo Radar</div>
+        </div>
+        <div class="card-player">Andrés Salazar</div>
+        <div class="card-meta">
+          <span class="meta-pill">Lateral</span>
+          <span class="meta-pill">Colombia</span>
+          <span class="meta-pill">2026</span>
+        </div>
+        <div class="card-cta">
+          <span class="cta-text">Abrir informe</span>
+          <div class="cta-arrow">
+            <svg viewBox="0 0 16 16"><path d="M3 8h10M8 3l5 5-5 5"/></svg>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
 </div>
 
-<footer>
-    © 2026 DaniMoredata Analytics
+<!-- ── FOOTER ───────────────────────────────────────────── -->
+<footer class="bottom-bar">
+  <div class="bottom-logo">DANI<em>MORE</em>DATA</div>
+  <div class="bottom-copy">© 2026 · Uso Interno · Confidencial</div>
+  <div class="bottom-badge">Analytics Dept.</div>
 </footer>
+
+<script>
+  /* Animate spark fills on hover via CSS custom property */
+  document.querySelectorAll('.spark-fill').forEach(el => {
+    const w = parseFloat(el.style.getPropertyValue('--w') || 0);
+    el.style.setProperty('--w', w);
+  });
+
+  /* Card hover: trigger spark widths dynamically */
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('mouseenter', () => {
+      card.querySelectorAll('.spark-fill').forEach(fill => {
+        const w = parseFloat(fill.style.getPropertyValue('--w') || 0);
+        fill.style.width = (w * 100) + '%';
+        fill.style.transform = 'scaleX(1)';
+      });
+    });
+    card.addEventListener('mouseleave', () => {
+      card.querySelectorAll('.spark-fill').forEach(fill => {
+        fill.style.transform = 'scaleX(0)';
+      });
+    });
+  });
+</script>
 
 </body>
 </html>
